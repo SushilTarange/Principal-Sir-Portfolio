@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Suresh N. Mali · Portfolio</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+  /* Reset & Base */
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif; }
+  body { width: 100%; background: #f4f6f9; color: #222; line-height:1.6; }
+
+  a { text-decoration:none; color:#004aad; }
+  a:hover { color:#ff9800; }
+
+  /* Header */
+  header {
+    position: fixed; top:0; left:0; width:100%; background:#fff;
+    box-shadow:0 4px 10px rgba(0,0,0,0.05); z-index:999;
+  }
+  .nav-container { max-width:1600px; margin:auto; display:flex; justify-content:space-between; align-items:center; padding:1rem; }
+  .logo { font-weight:700; font-size:1.6rem; color:#004aad; }
+  .nav-links { display:flex; gap:1rem; }
+  .nav-links a { padding:0.5rem 1rem; border-radius:5px; transition:0.3s; }
+  .nav-links a.active, .nav-links a:hover { background:#ff9800; color:#fff; }
+
+  /* Hero Section */
+  .hero{
+    display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border: 1px solid var(--amazon-border);
+  }   
+  .hero-text { flex:1 1 400px; }
+  .hero-text h1 { font-size:2.5rem; margin-bottom:0.5rem; color:#004aad; }
+  .designation { font-weight:500; color:#555; margin-bottom:1rem; display:inline-block; }
+  .tagline { background:#e3f2fd; padding:1rem; border-left:5px solid #ff9800; border-radius:5px; margin-bottom:1.5rem; }
+  .hero-image { flex:1 1 250px; text-align:center; }
+  .hero-image img { width:260px; height:260px; object-fit:cover; border-radius:50%; border:3px solid #ff9800; transition:0.3s; }
+  .hero-image img:hover { transform:scale(1.05); }
+
+  .btn-group { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+  .btn { padding:0.7rem 1.8rem; border-radius:25px; font-weight:500; display:flex; align-items:center; gap:0.5rem; cursor:pointer; border:none; transition:0.3s; }
+  .btn-primary { background:#ff9800; color:#fff; }
+  .btn-primary:hover { background:#e67e22; }
+  .btn-secondary { background:#fff; border:2px solid #ff9800; color:#ff9800; }
+  .btn-secondary:hover { background:#ff9800; color:#fff; }
+
+  .badges { display:flex; flex-wrap:wrap; gap:0.6rem; }
+  .badge { background:#e1f5fe; padding:0.4rem 0.9rem; border-radius:20px; font-size:0.85rem; display:flex; align-items:center; gap:0.4rem; transition:0.3s; cursor:default; }
+  .badge i { color:#ff9800; }
+  .badge:hover { background:#ff9800; color:#fff; }
+
+  /* Sections */
+  section { max-width:1400px; margin:3rem auto; padding:1rem; }
+  h2 { font-size:2rem; margin-bottom:1.5rem; color:#004aad; position:relative; display:inline-block; }
+  h2::after { content:""; position:absolute; left:0; bottom:-5px; height:4px; width:50px; background:#ff9800; border-radius:2px; }
+
+  .grid-2, .grid-3 { display:grid; gap:1.5rem; }
+  .grid-2 { grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); }
+  .grid-3 { grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); }
+
+  .card { background:#fff; padding:1.5rem; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.05); transition:0.3s; }
+  .card:hover { transform:translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,0.12); }
+
+  .metric-card { text-align:center; background:#fff3e0; padding:1.5rem; border-radius:12px; transition:0.3s; }
+  .metric-card:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.1); }
+  .metric-number { font-size:2rem; font-weight:700; color:#ff9800; }
+
+  ul { list-style:none; padding-left:0; }
+  ul li { padding-left:1.5rem; position:relative; margin-bottom:0.5rem; }
+  ul li::before { content:"✓"; position:absolute; left:0; color:#ff9800; }
+
+  .exp-item { padding-left:2rem; position:relative; margin-bottom:1rem; transition:0.3s; }
+  .exp-item i { position:absolute; left:0; top:0; color:#ff9800; }
+
+  /* Contact */
+  .contact-row { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; }
+  .contact-row i { color:#ff9800; width:24px; font-size:1.2rem; }
+  form input, form textarea { width:100%; padding:0.8rem; border-radius:10px; border:1px solid #ccc; margin-bottom:1rem; }
+  form button { background:#ff9800; color:#fff; border:none; padding:0.8rem 1.8rem; border-radius:25px; cursor:pointer; transition:0.3s; }
+  form button:hover { background:#e67e22; }
+
+  footer { background:#335d9c; color:#fff; text-align:center; padding:2rem 1rem; margin-top:3rem; }
+  footer div a { color:#ff9800; }
+
+  @media (max-width:768px) {
+    .hero { flex-direction:column; }
+    .nav-links { flex-wrap:wrap; justify-content:center; gap:0.5rem; }
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo"><i class="fas fa-graduation-cap"></i> Dr. Suresh Mali</div>
+    <nav class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#Professional Values">Professional Values</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<br><br>
+
+<!-- Hero -->
+<section id="home" >
+  <div class="hero" >
+    <div class="hero-text">
+      <h1>Dr. Suresh. N. Mali</h1>
+      <div class="designation">
+        <i class="fas fa-university"></i> Principal – Dr. D. Y. Patil College of Engineering & Innovation Varale, Talegaon, Pune
+      </div>
+      <div class="tagline">
+       ● Academic leader ● Researcher ● 35+ years in engineering education ● Mentor and institutional administrator
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary"><i class="fas fa-flask"></i> Research</button>
+        <button class="btn btn-secondary"><i class="fas fa-paper-plane"></i> Connect</button>
+      </div>
+      <div class="badges">
+        <div class="badge"><i class="fas fa-trophy"></i> 78+ research papers</div>
+        <div class="badge"><i class="fas fa-users"></i> 7 PhD scholars guided</div>
+        <div class="badge"><i class="fas fa-book"></i> 4 books published</div>
+        <div class="badge"><i class="fas fa-star"></i> 4 patents & research innovations</div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="principal.png" alt="Dr. Suresh N. Mali">
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <h2>Biography & Expertise</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3><i class="fas fa-user-graduate"></i> Academic Journey</h3>
+      <p>● I hold a <strong>Ph.D. in Information Security</strong> with research in data hiding and secure communication systems. I earned my <strong>M.E. in Electronics (Computer Applications)</strong> and <strong>B.E. in Electronics Engineering</strong> from Savitribai Phule Pune University.</p>
+      <p>● With 35+ years of experience in teaching, research, leadership, and institutional development.</p>
+    </div>
+    <div class="card">
+      <h3><i class="fas fa-microscope"></i> Research Domains</h3>
+      <ul>
+        <li>Information Security & Cryptography</li>
+        <li>Image Processing & Steganography</li>
+        <li>Data Hiding Techniques</li>
+        <li>Big Data Analytics</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:2rem;">
+    <div class="metric-card"><div class="metric-number">32+</div><div>Years of Teaching</div></div>
+    <div class="metric-card"><div class="metric-number">28+</div><div>PG Dissertations Guided</div></div>
+    <div class="metric-card"><div class="metric-number">78+</div><div>Research Papers</div></div>
+    <div class="metric-card"><div class="metric-number">7</div><div>PhD Scholars Guided</div></div>
+    <div class="metric-card"><div class="metric-number">4</div><div>Books Published</div></div>
+    <div class="metric-card"><div class="metric-number">4</div><div>Patents / IPR</div></div>
+  </div>
+</section>
+
+<div class="card" 
+     style="margin:4.5rem auto; max-width:1150px; text-align:center;" 
+     data-aos="fade-up">
+
+  <p>
+    <i class="fas fa-quote-right" 
+       style="color:#c45500; font-size:1.8rem; opacity:0.25; margin-right:6px;">
+    </i>
+
+    I currently serve as the <strong>Principal of Dr. D. Y. Patil College of Engineering & Innovation Varale, Talegaon, Pune</strong>. 
+    Throughout my career, I have held several leadership roles in engineering institutions and have been actively involved in academic administration, research promotion, curriculum development and accreditation activities such as NAAC and NBA.
+  </p>
+
+</div>
+
+</section>
+
+<!-- RESEARCH section -->
+<section id="research" class="section">
+  <h2 data-aos="fade-up">Key publications & patents</h2>
+
+  <div class="grid-2">
+
+    <div class="card" data-aos="fade-right">
+      <h3><i class="fas fa-file-alt"></i> Representative papers</h3>
+
+      <div class="publication-item"><i class="fas fa-circle"></i> <strong>“Secure data hiding using image steganography techniques”</strong> – Published in reputed international journal.</div>
+
+      <div class="publication-item"><i class="fas fa-circle"></i> <strong>“Improved steganographic model for secure communication”</strong> – Scopus indexed conference publication.</div>
+
+      <div class="publication-item"><i class="fas fa-circle"></i> <strong>“Data hiding approaches using image processing methods”</strong> – International research journal.</div>
+
+      <div class="publication-item"><i class="fas fa-circle"></i> <strong>“Information security techniques for digital media protection”</strong> – International conference publication.</div>
+
+    </div>
+
+
+    <div class="card" data-aos="fade-left">
+      <h3><i class="fas fa-chart-line"></i> Bibliometrics</h3>
+
+      <p>
+      <i class="fas fa-check-circle"></i> I have published <strong>78+ research papers</strong> in reputed journals and international conferences. <br>
+
+      <i class="fas fa-check-circle"></i> My publications include papers indexed in <strong>Scopus and other international databases</strong>. <br>
+
+      <i class="fas fa-check-circle"></i> I have authored and edited <strong>multiple academic books and book chapters</strong>. <br>
+
+      <i class="fas fa-check-circle"></i> My research work also includes <strong>patents and intellectual property contributions</strong>.
+      </p>
+
+      <hr>
+
+      <p>
+      <i class="fas fa-award" style="color:#c45500;"></i>
+      Several of my research papers have received significant citations and recognition in the field of information security and data hiding.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- TEACHING section -->
+<section id="teaching" class="section">
+
+  <h2 data-aos="fade-up">Teaching & doctoral guidance</h2>
+
+  <div class="grid-2">
+
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+
+      <h3><i class="fas fa-chalkboard"></i> Core courses taught</h3>
+
+      <ul style="columns:2; column-gap: 1.5rem;">
+        <li>Computer Networks</li>
+        <li>Information Security</li>
+        <li>Image Processing</li>
+        <li>Data Hiding & Steganography</li>
+        <li>Data Analytics</li>
+        <li>Big Data Technologies</li>
+        <li>Database Management Systems</li>
+        <li>Digital Systems</li>
+      </ul>
+
+    </div>
+
+
+    <div class="card" data-aos="fade-up" data-aos-delay="200">
+
+      <h3><i class="fas fa-user-tie"></i> Mentoring highlights</h3>
+
+      <p>
+      <i class="fas fa-chevron-right" style="color:#c45500;"></i> I have guided <strong>7 Ph.D. scholars</strong> in my research career.<br>
+
+      <i class="fas fa-chevron-right" style="color:#c45500;"></i> I have supervised <strong>28+ postgraduate dissertations</strong>.<br>
+
+      <i class="fas fa-chevron-right" style="color:#c45500;"></i> I have mentored numerous <strong>undergraduate engineering projects</strong>.<br>
+
+      <i class="fas fa-chevron-right" style="color:#c45500;"></i> I actively encourage students to participate in <strong>research, innovation and academic competitions</strong>.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+<!------Professional Values----->
+<section id="Professional Values" style="max-width:1500px;margin:3rem auto;padding:1rem;">
+
+<h2 style="font-size:2rem;color:#004aad;margin-bottom:1.5rem;">
+<i class="fas fa-star"></i> Professional Values
+</h2>
+
+<div style="background:#fff3e0;padding:2rem;border-radius:12px;
+box-shadow:0 4px 15px rgba(0,0,0,0.08);">
+
+<ul style="line-height:1.9;font-size:1.05rem;">
+
+<li><strong>Academic Integrity</strong> – Maintaining transparency, ethics and honesty in teaching and research.</li>
+
+<li><strong>Student-Centered Learning</strong> – Creating an environment that supports creativity, curiosity and critical thinking.</li>
+
+<li><strong>Research Excellence</strong> – Encouraging innovative research that contributes to technological advancement.</li>
+
+<li><strong>Collaborative Leadership</strong> – Building strong teams that work together for institutional success.</li>
+
+<li><strong>Continuous Improvement</strong> – Promoting lifelong learning and academic growth.</li>
+
+</ul>
+
+</div>
+
+</section>
+<!-- EXPERIENCE section -->
+<section id="experience" class="section">
+  <h2 data-aos="fit-content">Administration & recognition</h2>
+
+  <div class="grid-2">
+
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+      <h3>Positions held</h3>
+
+      <div class="exp-item">
+        <i class="fas fa-chevron-right" style="color:#febd69; margin-right:8px;"></i>
+        <strong>Principal</strong> (Jun 2021 – Present) Dr. D. Y. Patil College of Engineering & Innovation, Pune
+      </div>
+
+      <div class="exp-item">
+        <i class="fas fa-chevron-right" style="color:#febd69; margin-right:8px;"></i>
+        <strong>Director</strong> (Nov 2019 – Apr 2021) G. H. Raisoni College of Engineering & Management, Wagholi, Pune
+      </div>
+
+      <div class="exp-item">
+        <i class="fas fa-chevron-right" style="color:#febd69; margin-right:8px;"></i>
+        <strong>Principal</strong> (Sep 2017 – Oct 2019) Dr. D. Y. Patil Institute of Technology, Pimpri, Pune
+      </div>
+
+      <div class="exp-item">
+        <i class="fas fa-chevron-right" style="color:#febd69; margin-right:8px;"></i>
+        <strong>Principal</strong> (Oct 2011 – Sep 2017) Sinhgad Institute of Technology & Science, Narhe, Pune
+      </div>
+
+      <div class="exp-item">
+        <i class="fas fa-chevron-right" style="color:#febd69; margin-right:8px;"></i>
+        <strong>Principal</strong> (Mar 2011 – Oct 2011) Imperial College of Engineering & Research, Wagholi, Pune
+      </div>
+
+      <div class="exp-item">
+        <i class="fas fa-chevron-right" style="color:#febd69; margin-right:8px;"></i>
+        <strong>Professor / HOD / Dean</strong> (Jul 1996 – Mar 2011) Vishwakarma Institute of Technology, Pune
+      </div>
+
+      <div class="exp-item">
+        <i class="fas fa-chevron-right" style="color:#febd69; margin-right:8px;"></i>
+        <strong>Lecturer / Assistant Professor</strong> (Aug 1987 – Jul 1996) TKIET, Warananagar
+      </div>
+
+    </div>
+
+<div class="card" style="margin-top:0.8rem;" data-aos="fade-up">
+  <h3>Professional memberships & engagement</h3>
+  <ul>
+    <li><i class="fas fa-chevron-right" style="color:#c45500;"></i> Member – IEEE (Institute of Electrical and Electronics Engineers)</li>
+    <li><i class="fas fa-chevron-right" style="color:#c45500;"></i> Member – ACM (Association for Computing Machinery)</li>
+    <li><i class="fas fa-chevron-right" style="color:#c45500;"></i> Member – CSI (Computer Society of India)</li>
+    <li><i class="fas fa-chevron-right" style="color:#c45500;"></i> Life Member – ISTE (Indian Society for Technical Education)</li>
+    <li><i class="fas fa-chevron-right" style="color:#c45500;"></i> Active participant in national & international academic conferences</li>
+    <li><i class="fas fa-chevron-right" style="color:#c45500;"></i> Contributor to research collaborations and academic review activities</li>
+  </ul>
+</div>
+
+</section>
+
+<div class="card" style="margin:4.5rem auto; max-width:1350px;"data-aos="fade-down" data-aos-delay="200">
+      <h3>Honours & awards</h3>
+      <ul>
+        <li><i class="fas fa-medal" style="color:#c45500;"></i> 37+ years of teaching, research & academic administration</li>
+        <li><i class="fas fa-medal" style="color:#c45500;"></i> 78+ research publications in national & international journals</li>
+        <li><i class="fas fa-medal" style="color:#c45500;"></i> Guided multiple PhD scholars and postgraduate research students</li>
+        <li><i class="fas fa-medal" style="color:#c45500;"></i> 4 academic books published</li>
+        <li><i class="fas fa-medal" style="color:#c45500;"></i> 3 patents filed (1 granted)</li>
+        <li><i class="fas fa-medal" style="color:#c45500;"></i> Led NAAC & NBA accreditation initiatives</li>
+      </ul>
+    </div>
+
+  </div>
+
+    
+
+  <div class="card" style="margin:4.5rem auto; max-width:1150px;" data-aos="fade-up">
+    <p>
+    <i class="fas fa-globe" style="color:#c45500;"></i>
+    I am associated with several professional bodies and academic communities, and I actively contribute to research, academic collaboration and institutional development.
+    </p>
+  </div>
+
+</section>
+<!-- CERTIFICATIONS & PROFESSIONAL DEVELOPMENT -->
+<section id="certifications" class="section">
+  <h2 data-aos="fade-up">Certifications & Professional Development</h2>
+
+  <div class="grid-3">
+
+    <!-- Institutional Accreditations -->
+    <div class="card" data-aos="zoom-in" data-aos-delay="100">
+      <h3><i class="fas fa-award"></i> Institutional Accreditations</h3>
+      <ul>
+        <li><strong>NAAC Accreditation – A Grade</strong></li>
+        <li><strong>STEM Recognition:</strong> A1 Band – Top 50 Elite STEM Institutions in India (2025)</li>
+        <li><strong>OBE Titanium Band:</strong> Institution of Academic Excellence (2025)</li>
+      </ul>
+      <p style="margin-top:0.5rem; font-size:0.9rem; color:#555;">
+        *Accreditations & rankings highlight the institute’s commitment to academic standards and innovation.*
+      </p>
+    </div>
+
+    <!-- Academic Certifications -->
+    <div class="card" data-aos="zoom-in" data-aos-delay="200">
+      <h3><i class="fas fa-certificate"></i> Academic Certifications</h3>
+      <ul>
+        <li><strong>Implementation of Outcome Based Education (OBE)</strong> methodology</li>
+        <li><strong>Active participation in National & International research seminars</strong></li>
+        <li><strong>Participation in quality enhancement workshops & faculty development programs</strong></li>
+      </ul>
+      <p style="margin-top:0.5rem; font-size:0.9rem; color:#555;">
+        *Reflects academic quality, teaching excellence, and participation in continuous improvement programs.* 
+      </p>
+    </div>
+
+    <!-- Personal/Professional Development -->
+    <div class="card" data-aos="zoom-in" data-aos-delay="300">
+      <h3><i class="fas fa-user-graduate"></i> Professional Development (Principal)</h3>
+      <ul>
+        <li><strong>Ph.D. in Information Security</strong> — Research and secure communication expertise</li>
+        <li><strong>Senior Leadership in Engineering Education</strong> (35+ years of experience)</li>
+        <li><strong>Leader in Institutional Accreditation Initiatives</strong> (NAAC & NBA)</li>
+      </ul>
+      <p style="margin-top:0.5rem; font-size:0.9rem; color:#555;">
+        *Highlights Dr. Suresh N. Mali’s academic qualifications and contributions to institutional excellence.*
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT section -->
+<section id="contact" class="section">
+  <h2 data-aos="fade-up">Get in touch</h2>
+
+  <div class="grid-2">
+
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="contact-row">
+        <i class="fas fa-envelope"></i>
+        <span><strong>@dypecoe.edu.in</strong> (official)</span>
+      </div>
+
+      <div class="contact-row">
+        <i class="fas fa-phone-alt"></i>
+        <span>+91 20 2765 3xxx (college)</span>
+      </div>
+
+      <div class="contact-row">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>
+        Dr. D. Y. Patil College of Engineering & Innovation<br>
+        Varale, Talegaon Dabhade – 410507, India
+        </span>
+      </div>
+
+      <div style="margin:4.5rem auto; max-width:1150px;">
+
+        <a href="https://www.linkedin.com/in/dr-suresh-mali-2563a026" target="_blank" style="margin-right:1.5rem; color:#0a00c4; font-size:2.2rem;">
+          <i class="fab fa-linkedin"></i>
+        </a>
+
+        
+
+        <a href="#" target="_blank" style="margin-right:1.5rem; color:#080402; font-size:2.2rem;">
+          <i class="fas fa-graduation-cap"></i>
+        </a>
+
+       
+
+      </div>
+
+    </div>
+    <div class="card" style="padding: 2.2rem;" data-aos="fade-up" data-aos-delay="200">
+      <form>
+        <input type="text" placeholder="Your full name" required>
+        <input type="email" placeholder="Email address" required>
+        <textarea rows="4" placeholder="Collaboration / research inquiry..."></textarea>
+        <button type="submit"><i class="fas fa-paper-plane"></i> Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+  
+<iframe 
+  src="https://www.google.com/maps?q=Dr.+D.+Y.+Patil+College+of+Engineering+and+Innovation,+Varale,+Talegaon+Dabhade,+Pune,+Maharashtra+410507,+India&output=embed" 
+  width="100%" 
+  height="450"
+  margin="10%" 
+  style="border:0;" 
+  allowfullscreen="" 
+  loading="lazy">
+</iframe>
+
+
+<footer>
+  <div>
+    <i class="fas fa-copyright"></i>
+    2026 Dr. Suresh N. Mali – Principal
+  </div>
+
+  <div style="margin-top: 1rem; color: #febd69;">
+    Dr. D. Y. Patil College of Engineering & Innovation Varale, Talegaon, Pune, India
+  </div>
+  <div style="margin-top: 1rem; color: #febd69;">Design By: DYPCOEI Incubation Center</div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1000, once: false, mirror: true, easing: 'ease-out-cubic' });
+
+  // Sticky header transition
+  window.addEventListener('scroll', function() {
+    const header = document.getElementById('mainHeader');
+    if (window.scrollY > 30) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+    
+    // Active navigation highlighting
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      if (window.scrollY >= sectionTop - 200) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // Counter animation for metrics
+  function animateNumbers() {
+    const counters = document.querySelectorAll('.metric-number');
+    const speed = 200;
+    
+    counters.forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-target') || counter.innerText.replace('+', ''));
+      const updateNumber = () => {
+        const current = parseInt(counter.innerText.replace('+', ''));
+        if (current < target) {
+          counter.innerText = Math.ceil(current + target/speed) + '+';
+          setTimeout(updateNumber, 20);
+        } else {
+          counter.innerText = target + '+';
+        }
+      };
+      updateNumber();
+    });
+  }
+  
+  // Trigger counters when metrics come into view
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateNumbers();
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  document.querySelectorAll('.metric-card').forEach(card => {
+    observer.observe(card);
+  });
+  </script>
+</body>
+</html>

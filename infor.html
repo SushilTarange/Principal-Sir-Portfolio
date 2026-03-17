@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prof. (Dr.) Suresh N. Mali — Principal & Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ══════════════════════════════════════
+   TOKENS
+══════════════════════════════════════ */
+:root{
+  --navy:#0B1F3A; --navy-mid:#132d52; --navy-lt:#1e4175;
+  --gold:#C9902A; --gold-lt:#E8B84B;
+  --cream:#F8F5F0; --warm:#FDFBF8; --paper:#F2EDE5; --ink:#12100e;
+  --text:#2E2B27; --muted:#6B6258;
+  --border:rgba(201,144,42,.18); --borderl:rgba(201,144,42,.30);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+  --r:6px; --tr:.28s cubic-bezier(.4,0,.2,1);
+  --sh:0 12px 48px rgba(11,31,58,.16);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--warm);color:var(--text);line-height:1.65;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+ul{list-style:none;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.032'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:.45;}
+
+/* ══════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:800;height:64px;background:rgba(248,245,240,.94);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--border);transition:box-shadow var(--tr);}
+#nav.scrolled{box-shadow:0 2px 32px rgba(11,31,58,.09);}
+.nav-in{max-width:1300px;margin:0 auto;padding:0 2.5rem;height:100%;display:flex;align-items:center;justify-content:space-between;}
+.nav-brand{display:flex;align-items:center;gap:.85rem;}
+.nav-gem{width:36px;height:36px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nav-gem i{color:var(--gold);font-size:.85rem;}
+.nav-name{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--navy);}
+.nav-sub{font-size:.65rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;}
+.nav-links{display:flex;gap:.1rem;align-items:center;}
+.nav-links a{font-size:.75rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:.45rem .8rem;border-radius:4px;transition:all var(--tr);}
+.nav-links a:hover,.nav-links a.active{color:var(--navy);background:rgba(11,31,58,.06);}
+.nav-links .ncta{margin-left:.5rem;background:var(--navy);color:#fff !important;padding:.45rem 1.1rem;border-radius:4px;}
+.nav-links .ncta:hover{background:var(--navy-lt);}
+
+/* ══════════════════════════════════════
+   HERO — SPLIT
+══════════════════════════════════════ */
+#home{min-height:100vh;display:grid;grid-template-columns:55% 45%;padding-top:64px;}
+
+/* LEFT */
+.hl{background:var(--navy);padding:5rem 4rem 5rem 6rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+.hl::before{content:'';position:absolute;top:-100px;right:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,144,42,.14) 0%,transparent 70%);pointer-events:none;}
+.hl::after{content:'';position:absolute;bottom:-80px;left:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(19,45,82,.8) 0%,transparent 70%);pointer-events:none;}
+.hl-deco{position:absolute;top:2.5rem;left:5.8rem;font-family:var(--serif);font-size:8rem;line-height:1;color:rgba(201,144,42,.07);pointer-events:none;user-select:none;}
+
+.eyebrow{display:flex;align-items:center;gap:.75rem;font-family:var(--mono);font-size:.67rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:1.6rem;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);flex-shrink:0;}
+.hero-h1{font-family:var(--serif);font-size:clamp(2.6rem,4.2vw,4.2rem);font-weight:400;line-height:1.1;color:#fff;}
+.hero-h1 em{font-style:italic;color:rgba(255,255,255,.5);}
+.hero-h1 strong{font-weight:700;display:block;color:#fff;}
+.hero-pos{margin-top:1rem;margin-bottom:1.8rem;font-size:.86rem;color:rgba(255,255,255,.5);line-height:1.8;}
+.hero-pos span{display:block;}
+.hero-pos i{color:var(--gold);margin-right:.4rem;width:14px;}
+.hero-rule{width:40px;height:2px;background:var(--gold);margin-bottom:1.8rem;}
+
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:2.5rem;border:1px solid rgba(201,144,42,.22);border-radius:6px;overflow:hidden;}
+.hst{padding:1rem .8rem;text-align:center;border-right:1px solid rgba(201,144,42,.18);}
+.hst:last-child{border-right:none;}
+.hst-n{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--gold-lt);line-height:1;display:block;}
+.hst-l{font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.32);display:block;margin-top:.25rem;}
+
+.hbtns{display:flex;gap:.85rem;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.6rem;border-radius:4px;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:none;transition:all var(--tr);}
+.btn-g{background:var(--gold);color:#fff;}
+.btn-g:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,144,42,.38);}
+.btn-o{background:transparent;color:rgba(255,255,255,.75);border:1px solid rgba(201,144,42,.35);}
+.btn-o:hover{border-color:var(--gold);color:var(--gold-lt);background:rgba(201,144,42,.06);}
+
+/* RIGHT — PHOTO */
+.hr{background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;overflow:hidden;}
+.hr::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(201,144,42,.04) 0px,rgba(201,144,42,.04) 1px,transparent 1px,transparent 28px);}
+.inst-lbl{position:absolute;top:2rem;left:0;right:0;text-align:center;z-index:4;}
+.inst-lbl span{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:.4rem 1rem;border:1px solid var(--borderl);border-radius:100px;background:rgba(248,245,240,.85);backdrop-filter:blur(4px);}
+
+.photo-zone{position:relative;z-index:2;width:100%;max-width:360px;margin:0 auto;}
+.photo-zone::before{content:'';position:absolute;top:28px;left:50%;transform:translateX(-50%);width:1px;height:48px;background:linear-gradient(to bottom,transparent,var(--gold));z-index:3;}
+.photo-wrap{position:relative;width:calc(100% - 4rem);margin:0 2rem;}
+.photo-wrap::before,.photo-wrap::after{content:'';position:absolute;width:22px;height:22px;border-color:var(--gold);border-style:solid;z-index:5;}
+.photo-wrap::before{top:0;left:0;border-width:2px 0 0 2px;}
+.photo-wrap::after{top:0;right:0;border-width:2px 2px 0 0;}
+.cb{position:absolute;width:22px;height:22px;border-color:var(--gold);border-style:solid;z-index:5;}
+.cbl{bottom:0;left:0;border-width:0 0 2px 2px;}
+.cbr{bottom:0;right:0;border-width:0 2px 2px 0;}
+
+.principal-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;display:block;z-index:2;filter:grayscale(6%) contrast(1.04);}
+.photo-fb{width:100%;aspect-ratio:3/4;background:linear-gradient(160deg,#1a3565 0%,#0b1f3a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;z-index:2;}
+.photo-fb i{font-size:6rem;color:rgba(201,144,42,.32);}
+.photo-fb p{font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.18);}
+
+.nameplate{background:var(--navy);padding:1.2rem 1.5rem;text-align:center;width:calc(100% - 4rem);margin:0 2rem;border-bottom-left-radius:4px;border-bottom-right-radius:4px;z-index:2;}
+.nameplate-n{font-family:var(--serif);font-size:1.22rem;font-weight:600;color:#fff;}
+.nameplate-r{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:.3rem;}
+.badge-strip{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;padding:1.2rem 2rem 1.75rem;z-index:2;}
+.hbadge{font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .65rem;border-radius:100px;background:var(--navy);color:var(--gold);border:1px solid rgba(201,144,42,.3);}
+
+/* ══════════════════════════════════════
+   METRICS BAND
+══════════════════════════════════════ */
+.mband{background:var(--navy);border-top:3px solid var(--gold);}
+.mband-in{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);padding:0 2.5rem;}
+.mc{padding:2rem .8rem;text-align:center;border-right:1px solid rgba(201,144,42,.15);transition:background var(--tr);}
+.mc:hover{background:rgba(201,144,42,.05);}
+.mc:last-child{border-right:none;}
+.mc-i{font-size:.85rem;color:rgba(201,144,42,.32);display:block;margin-bottom:.35rem;}
+.mc-n{font-family:var(--serif);font-size:2.5rem;font-weight:700;color:var(--gold-lt);display:block;line-height:1;}
+.mc-l{font-size:.58rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);display:block;margin-top:.4rem;}
+
+/* ══════════════════════════════════════
+   SECTION COMMONS
+══════════════════════════════════════ */
+.sec{max-width:1300px;margin:0 auto;padding:6rem 2.5rem;}
+.sec-hd{display:flex;align-items:center;gap:1.5rem;margin-bottom:3.5rem;}
+.sec-num{font-family:var(--mono);font-size:.66rem;color:var(--gold);letter-spacing:.15em;flex-shrink:0;}
+.sec-title{font-family:var(--serif);font-size:clamp(1.8rem,2.8vw,2.65rem);font-weight:400;color:var(--navy);line-height:1.2;}
+.sec-line{flex:1;height:1px;background:var(--borderl);}
+
+/* ══════════════════════════════════════
+   §01 ABOUT
+══════════════════════════════════════ */
+#about{border-bottom:1px solid var(--border);}
+.about-grid{display:grid;grid-template-columns:1fr 360px;gap:5rem;align-items:start;}
+.about-body p{font-size:1.01rem;line-height:1.9;color:var(--text);margin-bottom:1.2rem;}
+.about-body p strong{color:var(--navy);font-weight:600;}
+.about-goal{margin:2rem 0;padding:2rem 2.5rem;background:var(--cream);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;}
+.about-goal p{font-family:var(--serif);font-size:1.18rem;font-style:italic;color:var(--navy-mid);line-height:1.65;margin:0;}
+.about-goal cite{display:block;margin-top:.75rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-style:normal;}
+
+/* objectives accordion */
+.obj-list{margin-top:1.5rem;}
+.obj-item{display:flex;gap:.85rem;align-items:start;padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.88rem;color:var(--text);line-height:1.55;}
+.obj-item:last-child{border-bottom:none;}
+.obj-num{font-family:var(--mono);font-size:.65rem;color:var(--gold);flex-shrink:0;padding-top:2px;min-width:20px;}
+
+/* sidebar */
+.about-sb{position:sticky;top:88px;}
+.info-card{background:var(--cream);border:1px solid var(--borderl);border-radius:var(--r);overflow:hidden;}
+.ic-head{background:var(--navy);padding:1rem 1.5rem;display:flex;align-items:center;gap:.6rem;}
+.ic-head i{color:var(--gold);font-size:.88rem;}
+.ic-head h3{font-family:var(--serif);font-size:1rem;font-weight:600;color:#fff;}
+.ic-row{display:flex;justify-content:space-between;align-items:start;padding:.78rem 1.5rem;border-bottom:1px solid var(--border);gap:.8rem;}
+.ic-row:last-child{border-bottom:none;}
+.ic-k{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);flex-shrink:0;padding-top:1px;}
+.ic-v{font-size:.82rem;color:var(--navy);font-weight:500;text-align:right;line-height:1.4;}
+.ic-v a{color:var(--navy);text-decoration:underline;}
+
+.domain-card{margin-top:1.5rem;border:1px solid var(--borderl);border-radius:var(--r);overflow:hidden;}
+.dc-head{background:var(--gold);padding:.9rem 1.5rem;display:flex;align-items:center;gap:.6rem;}
+.dc-head i{color:#fff;font-size:.85rem;}
+.dc-head h3{font-family:var(--serif);font-size:1rem;font-weight:600;color:#fff;}
+.dc-item{display:flex;align-items:center;gap:.7rem;padding:.7rem 1.5rem;border-bottom:1px solid var(--border);font-size:.86rem;color:var(--text);transition:background var(--tr);}
+.dc-item:hover{background:var(--cream);}
+.dc-item:last-child{border-bottom:none;}
+.dc-item::before{content:'';width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+
+/* ══════════════════════════════════════
+   §02 EDUCATION
+══════════════════════════════════════ */
+#education{background:var(--cream);border-bottom:1px solid var(--border);}
+.edu-table{width:100%;border-collapse:collapse;border:1px solid var(--borderl);border-radius:var(--r);overflow:hidden;}
+.edu-table thead tr{background:var(--navy);}
+.edu-table thead th{text-align:left;padding:.9rem 1.25rem;font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500;}
+.edu-table tbody tr{border-bottom:1px solid var(--border);transition:background var(--tr);}
+.edu-table tbody tr:hover{background:white;}
+.edu-table tbody tr:last-child{border-bottom:none;}
+.edu-table td{padding:.9rem 1.25rem;font-size:.88rem;color:var(--text);vertical-align:top;}
+.edu-table td:first-child{font-family:var(--serif);font-weight:600;color:var(--navy);font-size:.95rem;}
+.edu-badge{display:inline-block;font-family:var(--mono);font-size:.58rem;letter-spacing:.07em;text-transform:uppercase;padding:.15rem .5rem;border-radius:3px;background:rgba(201,144,42,.12);color:var(--gold);}
+
+/* ══════════════════════════════════════
+   §03 RESEARCH
+══════════════════════════════════════ */
+#research{border-bottom:1px solid var(--border);}
+.research-grid{display:grid;grid-template-columns:1fr 300px;gap:4rem;align-items:start;}
+
+/* scholar metrics */
+.scholar-box{background:var(--navy);border-radius:var(--r);padding:1.75rem;margin-bottom:1.5rem;}
+.scholar-box h4{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--gold);margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem;}
+.scholar-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1rem;}
+.ss{text-align:center;padding:.9rem .5rem;border:1px solid rgba(201,144,42,.22);border-radius:4px;}
+.ss-n{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--gold-lt);display:block;line-height:1;}
+.ss-l{font-size:.6rem;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.38);display:block;margin-top:.25rem;}
+.scholar-note{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:rgba(255,255,255,.3);line-height:1.6;}
+
+.bib-box{background:#fff;border:1px solid var(--borderl);border-radius:var(--r);overflow:hidden;margin-bottom:1.5rem;}
+.bib-head{background:var(--navy-mid);padding:1rem 1.5rem;display:flex;align-items:center;gap:.6rem;}
+.bib-head i{color:var(--gold);font-size:.85rem;}
+.bib-head h3{font-family:var(--serif);font-size:1rem;font-weight:600;color:#fff;}
+.bib-row{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.5rem;border-bottom:1px solid var(--border);gap:.5rem;}
+.bib-row:last-child{border-bottom:none;}
+.bib-k{font-size:.74rem;color:var(--muted);}
+.bib-v{font-family:var(--mono);font-size:.76rem;color:var(--navy);font-weight:500;}
+
+/* pub list */
+.pub-card{background:#fff;border:1px solid var(--borderl);border-radius:var(--r);overflow:hidden;}
+.pub-card-hd{background:var(--navy-mid);padding:1rem 1.75rem;display:flex;align-items:center;gap:.75rem;}
+.pub-card-hd i{color:var(--gold);}
+.pub-card-hd h3{font-family:var(--serif);font-size:1.05rem;font-weight:600;color:#fff;}
+.pub-it{display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid #f0ebe2;transition:background var(--tr);}
+.pub-it:hover{background:var(--cream);}
+.pub-it:last-child{border-bottom:none;}
+.pub-idx{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.65rem;color:var(--gold);border-right:1px solid var(--border);background:rgba(201,144,42,.04);}
+.pub-body{padding:1rem 1.4rem;}
+.pub-title{font-family:var(--serif);font-size:1rem;font-weight:500;color:var(--navy);line-height:1.4;margin-bottom:.25rem;}
+.pub-venue{font-size:.73rem;color:var(--muted);font-style:italic;}
+.pub-tag{display:inline-block;margin-top:.3rem;font-family:var(--mono);font-size:.57rem;letter-spacing:.07em;text-transform:uppercase;padding:.13rem .45rem;border-radius:3px;background:rgba(201,144,42,.12);color:var(--gold);}
+.pub-tag.scopus{background:rgba(11,31,58,.1);color:var(--navy);}
+.pub-tag.springer{background:rgba(30,65,117,.1);color:var(--navy-lt);}
+.pub-tag.ieee{background:rgba(0,119,181,.1);color:#00538a;}
+
+.topics-box{background:var(--navy);border-radius:var(--r);padding:1.5rem;}
+.topics-box h4{font-family:var(--serif);font-size:.92rem;font-weight:600;color:var(--gold);margin-bottom:.9rem;}
+.tp{display:inline-block;margin:.2rem;font-size:.72rem;padding:.3rem .75rem;border-radius:100px;border:1px solid rgba(201,144,42,.28);color:rgba(255,255,255,.58);transition:all var(--tr);}
+.tp:hover{border-color:var(--gold);color:var(--gold-lt);background:rgba(201,144,42,.08);}
+
+/* ══════════════════════════════════════
+   §04 PhD GUIDANCE
+══════════════════════════════════════ */
+#phd{background:var(--cream);border-bottom:1px solid var(--border);}
+.phd-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+.phd-card{background:#fff;border:1px solid var(--borderl);border-radius:var(--r);overflow:hidden;}
+.phd-card-hd{padding:1rem 1.5rem;display:flex;align-items:center;gap:.6rem;}
+.phd-card-hd.completed{background:var(--navy);}
+.phd-card-hd.ongoing{background:var(--navy-mid);}
+.phd-card-hd i{color:var(--gold);}
+.phd-card-hd h3{font-family:var(--serif);font-size:1rem;font-weight:600;color:#fff;}
+.phd-it{display:grid;grid-template-columns:32px 1fr;gap:.75rem;padding:.9rem 1.5rem;border-bottom:1px solid var(--border);align-items:start;transition:background var(--tr);}
+.phd-it:hover{background:var(--cream);}
+.phd-it:last-child{border-bottom:none;}
+.phd-num{font-family:var(--mono);font-size:.65rem;color:var(--gold);padding-top:2px;}
+.phd-body{}
+.phd-name{font-weight:600;color:var(--navy);font-size:.88rem;}
+.phd-topic{font-size:.8rem;color:var(--text);line-height:1.45;margin-top:.15rem;}
+.phd-year{font-family:var(--mono);font-size:.62rem;color:var(--gold);margin-top:.25rem;}
+
+/* ══════════════════════════════════════
+   §05 TEACHING
+══════════════════════════════════════ */
+#teaching{border-bottom:1px solid var(--border);}
+.teach-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+.ctable{width:100%;border-collapse:collapse;border:1px solid var(--borderl);border-radius:var(--r);overflow:hidden;}
+.ctable thead tr{background:var(--navy);}
+.ctable thead th{text-align:left;padding:.85rem 1.2rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500;}
+.ctable tbody tr{border-bottom:1px solid var(--border);transition:background var(--tr);}
+.ctable tbody tr:hover{background:var(--cream);}
+.ctable tbody tr:last-child{border-bottom:none;}
+.ctable td{padding:.78rem 1.2rem;font-size:.87rem;color:var(--text);}
+.ctable td:first-child{color:var(--muted);font-family:var(--mono);font-size:.68rem;}
+
+.mentor-panel{display:flex;flex-direction:column;gap:1rem;}
+.mentor-card{background:var(--cream);border:1px solid var(--borderl);border-radius:var(--r);padding:1.3rem 1.6rem;display:grid;grid-template-columns:68px 1fr;gap:1.1rem;align-items:center;transition:all var(--tr);}
+.mentor-card:hover{transform:translateX(5px);border-color:var(--gold);}
+.mc-num{font-family:var(--serif);font-size:2.4rem;font-weight:700;color:var(--navy);line-height:1;text-align:center;}
+.mc-num .s{font-size:1.2rem;color:var(--gold);}
+.mc-desc{font-weight:600;color:var(--navy);font-size:.9rem;}
+.mc-sub{font-size:.76rem;color:var(--muted);margin-top:.15rem;}
+
+/* ══════════════════════════════════════
+   §06 PUBLICATIONS (Books)
+══════════════════════════════════════ */
+#books{background:var(--cream);border-bottom:1px solid var(--border);}
+.books-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.bk-card{background:#fff;border:1px solid var(--borderl);border-radius:var(--r);padding:1.5rem;display:grid;grid-template-columns:48px 1fr;gap:1rem;transition:all var(--tr);}
+.bk-card:hover{transform:translateY(-4px);box-shadow:var(--sh);}
+.bk-num{font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--gold-lt);line-height:1;}
+.bk-title{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.25rem;}
+.bk-pub{font-size:.78rem;color:var(--muted);}
+.bk-year{font-family:var(--mono);font-size:.62rem;color:var(--gold);margin-top:.25rem;}
+
+/* ══════════════════════════════════════
+   §07 IPR / PATENTS
+══════════════════════════════════════ */
+#ipr{border-bottom:1px solid var(--border);}
+.ipr-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+.ipr-group h3{font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--navy);margin-bottom:1.1rem;display:flex;align-items:center;gap:.6rem;}
+.ipr-group h3 i{color:var(--gold);}
+.ipr-item{background:var(--cream);border:1px solid var(--borderl);border-radius:var(--r);padding:1.1rem 1.4rem;margin-bottom:.85rem;transition:all var(--tr);position:relative;}
+.ipr-item:hover{border-color:var(--gold);transform:translateX(4px);}
+.ipr-tag{font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .5rem;border-radius:3px;margin-bottom:.5rem;display:inline-block;}
+.ipr-tag.patent{background:rgba(201,144,42,.15);color:var(--gold);}
+.ipr-tag.copyright{background:rgba(11,31,58,.1);color:var(--navy);}
+.ipr-tag.granted{background:rgba(45,106,79,.15);color:#2d6a4f;}
+.ipr-desc{font-size:.86rem;color:var(--text);line-height:1.5;}
+.ipr-app{font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:.3rem;}
+
+/* ══════════════════════════════════════
+   §08 VALUES
+══════════════════════════════════════ */
+#values{background:var(--navy);border-bottom:1px solid rgba(201,144,42,.2);}
+#values .sec-title{color:#fff;}
+#values .sec-num{color:var(--gold);}
+#values .sec-line{background:rgba(201,144,42,.25);}
+.val-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(201,144,42,.15);border-radius:var(--r);overflow:hidden;}
+.val-cell{padding:2.25rem 1.5rem;border-right:1px solid rgba(201,144,42,.12);transition:background var(--tr);position:relative;}
+.val-cell:hover{background:rgba(201,144,42,.07);}
+.val-cell:last-child{border-right:none;}
+.val-cell::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform var(--tr);transform-origin:left;}
+.val-cell:hover::after{transform:scaleX(1);}
+.val-i{font-size:1.5rem;color:var(--gold);margin-bottom:1.1rem;display:block;}
+.val-t{font-family:var(--serif);font-size:1rem;font-weight:600;color:#fff;margin-bottom:.5rem;}
+.val-d{font-size:.79rem;color:rgba(255,255,255,.4);line-height:1.6;}
+
+/* objectives callout */
+.obj-callout{margin-top:3rem;background:rgba(201,144,42,.06);border:1px solid rgba(201,144,42,.18);border-radius:var(--r);padding:2rem 2.5rem;}
+.obj-callout h3{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--gold-lt);margin-bottom:1.25rem;}
+.obj-callout ul{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem;}
+.obj-callout li{font-size:.82rem;color:rgba(255,255,255,.55);padding:.35rem 0;border-bottom:1px solid rgba(201,144,42,.1);display:flex;gap:.6rem;}
+.obj-callout li::before{content:'→';color:var(--gold);flex-shrink:0;}
+
+/* ══════════════════════════════════════
+   §09 EXPERIENCE
+══════════════════════════════════════ */
+#experience{border-bottom:1px solid var(--border);}
+.exp-grid{display:grid;grid-template-columns:1fr 360px;gap:4.5rem;align-items:start;}
+.timeline{position:relative;}
+.timeline::before{content:'';position:absolute;left:16px;top:8px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),var(--border));}
+.tl-e{display:grid;grid-template-columns:40px 1fr;gap:1.2rem;margin-bottom:1.8rem;opacity:0;transform:translateX(-12px);transition:opacity .5s ease,transform .5s ease;}
+.tl-e.visible{opacity:1;transform:none;}
+.tl-dw{display:flex;flex-direction:column;align-items:center;padding-top:4px;}
+.tl-d{width:12px;height:12px;border-radius:50%;background:var(--warm);border:2px solid var(--gold);flex-shrink:0;transition:background var(--tr);position:relative;z-index:1;}
+.tl-e:hover .tl-d{background:var(--gold);}
+.tl-c{padding-bottom:.5rem;border-bottom:1px solid var(--border);}
+.tl-e:last-child .tl-c{border-bottom:none;}
+.tl-per{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:.25rem;}
+.tl-role{font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--navy);margin-bottom:.2rem;}
+.tl-inst{font-size:.83rem;color:var(--muted);line-height:1.4;}
+.tl-now{display:inline-block;margin-top:.35rem;font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(201,144,42,.12);color:var(--gold);padding:.12rem .5rem;border-radius:3px;}
+.tl-detail{font-size:.78rem;color:var(--text);margin-top:.3rem;line-height:1.5;opacity:.8;}
+
+.exp-sb{display:flex;flex-direction:column;gap:1.4rem;}
+.mem-card{border:1px solid var(--borderl);border-radius:var(--r);overflow:hidden;}
+.mem-hd{background:var(--navy-mid);padding:1rem 1.5rem;display:flex;align-items:center;gap:.6rem;}
+.mem-hd i{color:var(--gold);}
+.mem-hd h3{font-family:var(--serif);font-size:1rem;font-weight:600;color:#fff;}
+.mem-it{display:flex;align-items:center;gap:.85rem;padding:.78rem 1.5rem;border-bottom:1px solid var(--border);font-size:.86rem;transition:background var(--tr);}
+.mem-it:hover{background:var(--cream);}
+.mem-it:last-child{border-bottom:none;}
+.mem-ab{font-family:var(--mono);font-size:.6rem;background:var(--navy);color:var(--gold);padding:.18rem .5rem;border-radius:3px;min-width:42px;text-align:center;flex-shrink:0;}
+
+.honours-card{background:var(--cream);border:1px solid var(--borderl);border-radius:var(--r);padding:1.4rem;}
+.honours-card h3{font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid var(--borderl);display:flex;align-items:center;gap:.55rem;}
+.honours-card h3 i{color:var(--gold);font-size:.88rem;}
+.hr-row{display:flex;gap:.7rem;align-items:start;padding:.55rem 0;border-bottom:1px dashed var(--border);font-size:.82rem;color:var(--text);}
+.hr-row:last-child{border-bottom:none;}
+.hr-row i{color:var(--gold);flex-shrink:0;margin-top:2px;font-size:.76rem;}
+
+/* ══════════════════════════════════════
+   §10 CERTIFICATIONS
+══════════════════════════════════════ */
+#certifications{background:var(--cream);border-bottom:1px solid var(--border);}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;}
+.cert-card{background:#fff;border:1px solid var(--borderl);border-radius:var(--r);overflow:hidden;transition:all var(--tr);position:relative;}
+.cert-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform var(--tr);}
+.cert-card:hover{transform:translateY(-5px);box-shadow:var(--sh);}
+.cert-card:hover::before{transform:scaleX(1);}
+.cert-top{background:var(--navy);padding:1.35rem 1.7rem;display:flex;align-items:center;gap:.72rem;}
+.cert-top i{color:var(--gold);font-size:1.15rem;}
+.cert-top h3{font-family:var(--serif);font-size:1.02rem;font-weight:600;color:#fff;}
+.cert-body{padding:1.4rem 1.7rem;}
+.cert-item{display:flex;align-items:start;gap:.65rem;padding:.62rem 0;border-bottom:1px solid var(--border);font-size:.84rem;color:var(--text);line-height:1.5;}
+.cert-item:last-child{border-bottom:none;}
+.cert-item::before{content:'—';color:var(--gold);font-size:.72rem;flex-shrink:0;margin-top:2px;font-weight:700;}
+
+/* ══════════════════════════════════════
+   §11 CONTACT
+══════════════════════════════════════ */
+#contact{background:var(--navy);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.ct-h{font-family:var(--serif);font-size:clamp(1.9rem,3.5vw,3.2rem);font-weight:400;color:#fff;line-height:1.15;margin-bottom:.75rem;}
+.ct-sub{font-size:.86rem;color:rgba(255,255,255,.36);margin-bottom:2.5rem;line-height:1.6;}
+.ci{display:flex;align-items:start;gap:1rem;padding:.95rem 0;border-bottom:1px solid rgba(201,144,42,.12);}
+.ci:last-of-type{border-bottom:none;}
+.ci-ico{width:36px;height:36px;border-radius:50%;background:rgba(201,144,42,.1);border:1px solid rgba(201,144,42,.25);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.82rem;flex-shrink:0;}
+.ci-lbl{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.26);margin-bottom:.2rem;}
+.ci-val{font-size:.87rem;color:rgba(255,255,255,.7);line-height:1.5;}
+.soc-row{display:flex;gap:.6rem;margin-top:1.75rem;}
+.sb{width:40px;height:40px;border-radius:4px;border:1px solid rgba(201,144,42,.25);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:.92rem;transition:all var(--tr);}
+.sb:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,144,42,.08);}
+
+.cf{background:rgba(255,255,255,.04);border:1px solid rgba(201,144,42,.18);border-radius:var(--r);padding:2.5rem;}
+.cf h3{font-family:var(--serif);font-size:1.22rem;font-weight:400;color:#fff;margin-bottom:1.6rem;}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.26);margin-bottom:.4rem;}
+.fg input,.fg textarea,.fg select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(201,144,42,.18);border-radius:4px;padding:.72rem .95rem;font-family:var(--sans);font-size:.86rem;color:#fff;outline:none;transition:border-color var(--tr);}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold);}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.17);}
+.fg textarea{resize:vertical;min-height:105px;}
+.fg select option{background:#1a3060;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.bsub{width:100%;padding:.88rem;margin-top:.5rem;background:var(--gold);color:#fff;border:none;border-radius:4px;font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:all var(--tr);}
+.bsub:hover{background:var(--gold-lt);transform:translateY(-1px);}
+
+/* MAP */
+.map-blk{border-top:3px solid var(--gold);position:relative;}
+.map-blk iframe{width:100%;height:380px;border:none;display:block;filter:grayscale(22%) contrast(1.05);}
+.map-pin{position:absolute;top:1.1rem;left:1.1rem;background:rgba(11,31,58,.92);backdrop-filter:blur(8px);color:#fff;padding:.55rem .95rem;border-radius:4px;font-size:.75rem;border:1px solid rgba(201,144,42,.3);display:flex;align-items:center;gap:.45rem;}
+.map-pin i{color:var(--gold);}
+
+/* FOOTER */
+footer{background:var(--ink);padding:1.75rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.ft-l{font-family:var(--serif);font-size:.9rem;color:rgba(255,255,255,.3);}
+.ft-l strong{color:rgba(255,255,255,.65);}
+.ft-m{font-size:.75rem;color:rgba(255,255,255,.2);text-align:center;}
+.ft-r{font-family:var(--mono);font-size:.6rem;color:rgba(201,144,42,.4);letter-spacing:.05em;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-l{opacity:0;transform:translateX(-22px);transition:opacity .6s ease,transform .6s ease;}
+.reveal-l.visible{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  #home{grid-template-columns:1fr;min-height:auto;}
+  .hl{padding:5rem 2.5rem 4rem;}
+  .hr{min-height:520px;justify-content:center;padding:3rem 2rem;}
+  .mband-in{grid-template-columns:repeat(4,1fr);}
+  .mc:nth-child(4){border-right:none;}
+  .about-grid,.research-grid,.exp-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .about-sb,.bib-panel{position:static;}
+  .val-grid{grid-template-columns:repeat(2,1fr);}
+  .val-cell:nth-child(2){border-right:none;}
+  .phd-grid,.books-grid,.ipr-grid,.teach-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .mband-in{grid-template-columns:repeat(2,1fr);}
+  .mc:nth-child(2){border-right:none;}
+  .cert-grid{grid-template-columns:1fr;}
+  .fg-row{grid-template-columns:1fr;}
+  .hstats{grid-template-columns:repeat(2,1fr);}
+  footer{flex-direction:column;text-align:center;}
+  .obj-callout ul{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="nav">
+  <div class="nav-in">
+    <div class="nav-brand">
+      <div class="nav-gem"><i class="fas fa-graduation-cap"></i></div>
+      <div>
+        <div class="nav-name">Prof. (Dr.) Suresh N. Mali</div>
+        <div class="nav-sub">Principal · Ph.D. · LM-ISTE</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#research">Research</a>
+      <a href="#phd">PhD Guidance</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#ipr">IPR</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="ncta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="home">
+  <!-- LEFT -->
+  <div class="hl">
+    <div class="hl-deco">"</div>
+    <div class="eyebrow">Principal · Researcher · Mentor · 1987–2025</div>
+    <h1 class="hero-h1">
+      <em>Prof. (Dr.)</em>
+      <strong>Suresh N. Mali</strong>
+    </h1>
+    <div class="hero-pos">
+      <span><i class="fas fa-university"></i> Dr. D. Y. Patil College of Engineering &amp; Innovation, Varale, Talegaon, Pune</span>
+      <span><i class="fas fa-envelope"></i> snmali@rediffmail.com</span>
+      <span><i class="fas fa-flask"></i> Ph.D. &nbsp;·&nbsp; M.E. Electronics (Comp. Apps) &nbsp;·&nbsp; B.E. Electronics</span>
+      <span><i class="fas fa-id-badge"></i> Life Member – ISTE</span>
+    </div>
+    <div class="hero-rule"></div>
+    <div class="hstats">
+      <div class="hst"><span class="hst-n" data-t="38">0</span><span class="hst-l">Yrs Experience</span></div>
+      <div class="hst"><span class="hst-n" data-t="83">0</span><span class="hst-l">Publications</span></div>
+      <div class="hst"><span class="hst-n" data-t="8">0</span><span class="hst-l">PhD Completed</span></div>
+      <div class="hst"><span class="hst-n" data-t="870">0</span><span class="hst-l">Scholar Citations</span></div>
+    </div>
+    <div class="hbtns">
+      <a href="#research" class="btn btn-g"><i class="fas fa-flask"></i> Research</a>
+      <a href="#phd" class="btn btn-o"><i class="fas fa-user-graduate"></i> PhD Guidance</a>
+      <a href="#contact" class="btn btn-o"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+  </div>
+
+  <!-- RIGHT — PHOTO SECTION -->
+  <div class="hr">
+    <div class="inst-lbl">
+      <span>Dr. D. Y. Patil College of Engineering &amp; Innovation · Varale, Pune</span>
+    </div>
+    <div class="photo-zone">
+      <div class="photo-wrap">
+        <div class="cb cbl"></div>
+        <div class="cb cbr"></div>
+        <!--
+          ════════════════════════════════════════
+          PRINCIPAL PHOTO
+          Place "principal.png" in the same folder.
+          Image loads automatically. Fallback shows if missing.
+          ════════════════════════════════════════
+        -->
+        <img class="principal-img" src="principal.png" alt="Prof. (Dr.) Suresh N. Mali"
+             onerror="this.style.display='none';document.getElementById('pfb').style.display='flex';">
+        <div class="photo-fb" id="pfb" style="display:none;">
+          <i class="fas fa-user-tie"></i>
+          <p>principal.png</p>
+        </div>
+      </div>
+      <div class="nameplate">
+        <div class="nameplate-n">Prof. (Dr.) Suresh N. Mali</div>
+        <div class="nameplate-r">Principal &amp; Professor · Ph.D. · LM-ISTE</div>
+      </div>
+    </div>
+    <div class="badge-strip">
+      <span class="hbadge">ISTE Life Member</span>
+      <span class="hbadge">NAAC A Grade</span>
+      <span class="hbadge">870+ Citations</span>
+      <span class="hbadge">h-index 16</span>
+      <span class="hbadge">3 Patents Filed</span>
+      <span class="hbadge">1 Patent Granted</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ METRICS ═══════════ -->
+<div class="mband">
+  <div class="mband-in">
+    <div class="mc reveal"><i class="fas fa-chalkboard-teacher mc-i"></i><span class="mc-n" data-t="38">0</span><span class="mc-l">Years Experience</span></div>
+    <div class="mc reveal"><i class="fas fa-scroll mc-i"></i><span class="mc-n" data-t="83">0</span><span class="mc-l">Publications</span></div>
+    <div class="mc reveal"><i class="fas fa-user-graduate mc-i"></i><span class="mc-n" data-t="8">0</span><span class="mc-l">PhD Completed</span></div>
+    <div class="mc reveal"><i class="fas fa-hourglass-half mc-i"></i><span class="mc-n" data-t="5">0</span><span class="mc-l">PhD Ongoing</span></div>
+    <div class="mc reveal"><i class="fas fa-book mc-i"></i><span class="mc-n" data-t="4">0</span><span class="mc-l">Books Authored</span></div>
+    <div class="mc reveal"><i class="fas fa-lightbulb mc-i"></i><span class="mc-n" data-t="3">0</span><span class="mc-l">Patents Filed</span></div>
+    <div class="mc reveal"><i class="fas fa-quote-right mc-i"></i><span class="mc-n" data-t="870">0</span><span class="mc-l">Google Citations</span></div>
+  </div>
+</div>
+
+<!-- ═══════════ §01 ABOUT ═══════════ -->
+<section id="about">
+  <div class="sec">
+    <div class="sec-hd reveal"><span class="sec-num">01</span><h2 class="sec-title">Biography &amp; Career Goals</h2><div class="sec-line"></div></div>
+    <div class="about-grid">
+      <div class="about-body reveal-l">
+        <p>I am <strong>Prof. (Dr.) Suresh N. Mali</strong>, serving as <strong>Principal of Dr. D. Y. Patil College of Engineering &amp; Innovation</strong>, Varale, Talegaon, Pune since June 2021. With a career spanning <strong>1987 to 2025 — 38 years</strong> — I have dedicated my professional life to engineering education, research, and institutional leadership.</p>
+        <p>I hold a <strong>Ph.D. from Bharati Vidyapeeth University, Pune</strong> (September 2010), an <strong>M.E. in Electronics (Computer Applications)</strong> from Walchand College of Engineering, Sangli (1992, First Class), and a <strong>B.E. in Electronics Engineering</strong> with Distinction from TKIET, Warananagar (1987).</p>
+        <p>Throughout my career I have driven <strong>NAAC "A" Grade accreditation</strong> at DYPCOEI (2023) and <strong>NBA accreditation for multiple engineering programs</strong> across several institutions — 4 programs at GH Raisoni (2021) and 6 programs at DY Patil Pimpri. I have also served as a <strong>BOS member for Computer Engineering</strong> at both University of Pune and Shivaji University, contributing to curriculum development for the profession.</p>
+        <div class="about-goal">
+          <p>"Strive to become a dynamic centre of Innovation and Creativity dedicated to Teaching, Lifelong Learning, Professionalism and Research."</p>
+          <cite>— Career Goal, Prof. (Dr.) Suresh N. Mali</cite>
+        </div>
+        <h3 style="font-family:var(--serif);font-size:1.1rem;color:var(--navy);margin-bottom:1rem;font-weight:600;">Career Objectives</h3>
+        <div class="obj-list">
+          <div class="obj-item"><span class="obj-num">01</span>Cultivate a sense of service, professionalism, ethics, and dedication in faculty and students.</div>
+          <div class="obj-item"><span class="obj-num">02</span>Ensure students gain the knowledge, skills and experience needed to work as professional engineers.</div>
+          <div class="obj-item"><span class="obj-num">03</span>Maintain a workplace conducive and open to multiplicity for communication, dialogue, and sharing of ideas.</div>
+          <div class="obj-item"><span class="obj-num">04</span>Remain responsive to the needs of society through profession, academia, university, faculty and students.</div>
+          <div class="obj-item"><span class="obj-num">05</span>Focus on sustainability in teaching and research through an interdisciplinary approach.</div>
+          <div class="obj-item"><span class="obj-num">06</span>Build human resources with capacity to provide high-quality education and expand research ability.</div>
+          <div class="obj-item"><span class="obj-num">07</span>Integrate research by strengthening ties between Faculty, University, community, and industry.</div>
+          <div class="obj-item"><span class="obj-num">08</span>Develop programs to meet evolving student, industry, and community needs.</div>
+        </div>
+      </div>
+      <div class="about-sb reveal">
+        <div class="info-card">
+          <div class="ic-head"><i class="fas fa-id-card"></i><h3>Quick Profile</h3></div>
+          <div class="ic-row"><span class="ic-k">Full Name</span><span class="ic-v">Prof. (Dr.) Suresh N. Mali</span></div>
+          <div class="ic-row"><span class="ic-k">Designation</span><span class="ic-v">Principal</span></div>
+          <div class="ic-row"><span class="ic-k">Institution</span><span class="ic-v">DYPCOEI, Varale, Talegaon, Pune</span></div>
+          <div class="ic-row"><span class="ic-k">Qualification</span><span class="ic-v">Ph.D. · M.E. · B.E.</span></div>
+          <div class="ic-row"><span class="ic-k">Membership</span><span class="ic-v">Life Member – ISTE</span></div>
+          <div class="ic-row"><span class="ic-k">Email</span><span class="ic-v"><a href="mailto:snmali@rediffmail.com">snmali@rediffmail.com</a></span></div>
+          <div class="ic-row"><span class="ic-k">Career Span</span><span class="ic-v">1987 – Present (38 yrs)</span></div>
+          <div class="ic-row"><span class="ic-k">University</span><span class="ic-v">Bharati Vidyapeeth / SPPU, Pune</span></div>
+        </div>
+        <div class="domain-card">
+          <div class="dc-head"><i class="fas fa-microscope"></i><h3>Research Domains</h3></div>
+          <div class="dc-item">Steganography &amp; Data Hiding</div>
+          <div class="dc-item">Digital Image &amp; Video Watermarking</div>
+          <div class="dc-item">Information Security &amp; Cryptography</div>
+          <div class="dc-item">Machine Learning</div>
+          <div class="dc-item">Image Processing</div>
+          <div class="dc-item">FPGA-Based Security Systems</div>
+          <div class="dc-item">Privacy-Preserving Data Mining</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ §02 EDUCATION ═══════════ -->
+<section id="education">
+  <div class="sec">
+    <div class="sec-hd reveal"><span class="sec-num">02</span><h2 class="sec-title">Educational Qualifications</h2><div class="sec-line"></div></div>
+    <div class="reveal">
+      <table class="edu-table">
+        <thead>
+          <tr><th>Degree</th><th>Institution</th><th>University / Board</th><th>Year</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ph.D. <span class="edu-badge">Doctorate</span></td>
+            <td>Bharati Vidyapeeth College of Engineering, Pune</td>
+            <td>Bharati Vidyapeeth University, Pune</td>
+            <td>Sept. 2010</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>M.E. — Electronics (Computer Applications) <span class="edu-badge">PG</span></td>
+            <td>Walchand College of Engineering, Sangli</td>
+            <td>Shivaji University, Kolhapur</td>
+            <td>Nov. 1992</td>
+            <td>63.00% — First Class</td>
+          </tr>
+          <tr>
+            <td>B.E. — Electronics Engineering <span class="edu-badge">UG</span></td>
+            <td>Tatyasaheb Kore Institute of Technology, Warananagar</td>
+            <td>Shivaji University, Kolhapur</td>
+            <td>June 1987</td>
+            <td>71.48% — Distinction</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ §03 RESEARCH ═══════════ -->
+<section id="research">
+  <div class="sec">
+    <div class="sec-hd reveal"><span class="sec-num">03</span><h2 class="sec-title">Research &amp; Publications</h2><div class="sec-line"></div></div>
+    <div class="research-grid">
+      <!-- pub list -->
+      <div class="reveal-l">
+        <div class="pub-card">
+          <div class="pub-card-hd"><i class="fas fa-file-alt"></i><h3>Select Publications (83 Total)</h3></div>
+          <div class="pub-it">
+            <div class="pub-idx">01</div>
+            <div class="pub-body">
+              <div class="pub-title">Robust and Secured Image-Adaptive Data Hiding</div>
+              <div class="pub-venue">Elsevier Digital Signal Processing, Vol. 22, Issue 2, pp. 314–323, March 2012</div>
+              <span class="pub-tag">IF 2.9</span><span class="pub-tag">Elsevier</span>
+            </div>
+          </div>
+          <div class="pub-it">
+            <div class="pub-idx">02</div>
+            <div class="pub-body">
+              <div class="pub-title">High Capacity Secured Adaptive EPR Data Hiding with Integrity Checking Using CDCS</div>
+              <div class="pub-venue">International Journal of Computational Science, Vol. 3, No. 6, pp. 657–672, Feb 2010</div>
+              <span class="pub-tag">IF 1.33</span>
+            </div>
+          </div>
+          <div class="pub-it">
+            <div class="pub-idx">04</div>
+            <div class="pub-body">
+              <div class="pub-title">Trapping a Stego-Image on the Basis of Statistical Evidence</div>
+              <div class="pub-venue">IEEE ACVIT-07, Marathwada University, Aurangabad, pp. 88–96, Nov 2007</div>
+              <span class="pub-tag ieee">IEEE</span><span class="pub-tag">IF 1.33</span>
+            </div>
+          </div>
+          <div class="pub-it">
+            <div class="pub-idx">06</div>
+            <div class="pub-body">
+              <div class="pub-title">A New Approach of Information Hiding in Fingerprint Images</div>
+              <div class="pub-venue">1st IEEE International Conference on Signal and Image Processing, Hubali, Vol. 2, pp. 1083–1088, Dec 2006</div>
+              <span class="pub-tag ieee">IEEE</span>
+            </div>
+          </div>
+          <div class="pub-it">
+            <div class="pub-idx">10</div>
+            <div class="pub-body">
+              <div class="pub-title">Imperceptible and Robust Data Hiding Using Non-Blind Steganography</div>
+              <div class="pub-venue">WORLDCOMP'08 (SAM'08), Las Vegas, Nevada, USA, July 2008</div>
+              <span class="pub-tag">International</span>
+            </div>
+          </div>
+          <div class="pub-it">
+            <div class="pub-idx">30</div>
+            <div class="pub-body">
+              <div class="pub-title">ROI Based Embedded Watermarking of Medical Images for Secured Communication in Telemedicine</div>
+              <div class="pub-venue">World Academy of Science, Engineering and Technology, Vol. 6, pp. 293–298, Dec 2012</div>
+              <span class="pub-tag scopus">Scopus</span>
+            </div>
+          </div>
+          <div class="pub-it">
+            <div class="pub-idx">64</div>
+            <div class="pub-body">
+              <div class="pub-title">Classifier Ensemble Design for Imbalanced Data Classification: A Hybrid Approach</div>
+              <div class="pub-venue">ScienceDirect, Procedia Computer Science 85, pp. 725–732, 2016</div>
+              <span class="pub-tag">ScienceDirect</span>
+            </div>
+          </div>
+          <div class="pub-it">
+            <div class="pub-idx">74</div>
+            <div class="pub-body">
+              <div class="pub-title">A Multi-Analysis on Privacy Preservation of Association Rules Using Hybridized Approach</div>
+              <div class="pub-venue">Evolutionary Intelligence, Springer Berlin Heidelberg, pp. 1–15, 2019</div>
+              <span class="pub-tag springer">Springer</span>
+            </div>
+          </div>
+          <div class="pub-it">
+            <div class="pub-idx">75</div>
+            <div class="pub-body">
+              <div class="pub-title">Lossless and Robust Privacy Preservation of Association Rules in Data Sanitization</div>
+              <div class="pub-venue">Cluster Computing, Springer US, Vol. 22, No. 1, pp. 1415–1428, 2019</div>
+              <span class="pub-tag springer">Springer</span>
+            </div>
+          </div>
+          <div class="pub-it">
+            <div class="pub-idx">83</div>
+            <div class="pub-body">
+              <div class="pub-title">Multiclass Discriminator for Blind Steganalysis Using Statistical Features of Digital Images</div>
+              <div class="pub-venue">Springer Nature, Smart Trends in Computing and Communications, pp. 625–637, 2023</div>
+              <span class="pub-tag springer">Springer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- sidebar -->
+      <div style="position:sticky;top:88px;" class="reveal">
+        <div class="scholar-box">
+          <h4><i class="fas fa-chart-line"></i> Google Scholar (Sep 2025)</h4>
+          <div class="scholar-stats">
+            <div class="ss"><span class="ss-n">870</span><span class="ss-l">Citations (All)</span></div>
+            <div class="ss"><span class="ss-n">16</span><span class="ss-l">h-index</span></div>
+            <div class="ss"><span class="ss-n">23</span><span class="ss-l">i10-index</span></div>
+          </div>
+          <div class="scholar-note">Citations since 2020: 397 &nbsp;·&nbsp; h-index since 2020: 11<br>i10-index since 2020: 13 &nbsp;·&nbsp; 70+ citations/year since 2021</div>
+        </div>
+        <div class="bib-box">
+          <div class="bib-head"><i class="fas fa-chart-bar"></i><h3>Bibliometrics</h3></div>
+          <div class="bib-row"><span class="bib-k">Total Publications</span><span class="bib-v">83</span></div>
+          <div class="bib-row"><span class="bib-k">Journal Papers</span><span class="bib-v">30+</span></div>
+          <div class="bib-row"><span class="bib-k">Conference Papers</span><span class="bib-v">50+</span></div>
+          <div class="bib-row"><span class="bib-k">Scopus Indexed</span><span class="bib-v">Multiple</span></div>
+          <div class="bib-row"><span class="bib-k">IEEE Publications</span><span class="bib-v">4+</span></div>
+          <div class="bib-row"><span class="bib-k">Springer Publications</span><span class="bib-v">5+</span></div>
+          <div class="bib-row"><span class="bib-k">Elsevier Publications</span><span class="bib-v">2+</span></div>
+          <div class="bib-row"><span class="bib-k">CSI Communications</span><span class="bib-v">11 Articles</span></div>
+          <div class="bib-row"><span class="bib-k">Books Authored</span><span class="bib-v">4</span></div>
+          <div class="bib-row"><span class="bib-k">Book Chapters</span><span class="bib-v">2+</span></div>
+          <div class="bib-row"><span class="bib-k">Intl. Conference (USA)</span><span class="bib-v">Las Vegas 2008</span></div>
+          <div class="bib-row"><span class="bib-k">Intl. Conference (Hungary)</span><span class="bib-v">Budapest 2006</span></div>
+        </div>
+        <div class="topics-box">
+          <h4><i class="fas fa-tags" style="margin-right:.5rem;"></i>Key Research Topics</h4>
+          <span class="tp">Steganography</span><span class="tp">Watermarking</span><span class="tp">Data Hiding</span><span class="tp">Cryptography</span><span class="tp">Image Processing</span><span class="tp">FPGA Security</span><span class="tp">Machine Learning</span><span class="tp">Video Security</span><span class="tp">EPR Medical Imaging</span><span class="tp">Privacy Preserving</span><span class="tp">Steganalysis</span><span class="tp">Fingerprint Recognition</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ §04 PhD GUIDANCE ═══════════ -->
+<section id="phd">
+  <div class="sec">
+    <div class="sec-hd reveal"><span class="sec-num">04</span><h2 class="sec-title">PhD Scholars Guided</h2><div class="sec-line"></div></div>
+    <div class="phd-grid">
+      <!-- COMPLETED -->
+      <div class="phd-card reveal-l">
+        <div class="phd-card-hd completed"><i class="fas fa-check-circle"></i><h3>Completed — 8 Scholars</h3></div>
+        <div class="phd-it"><span class="phd-num">01</span><div><div class="phd-name">Ms. Baisa Gunjal</div><div class="phd-topic">Enhancement of Security and Robustness in Transform Domain Digital Image Watermarking under High Payload Scenario</div><div class="phd-year">2015</div></div></div>
+        <div class="phd-it"><span class="phd-num">02</span><div><div class="phd-name">Ms. Archana Chaugule</div><div class="phd-topic">Quantification and Classification of Seeds using Digital Image Processing and Feature Extraction</div><div class="phd-year">2016</div></div></div>
+        <div class="phd-it"><span class="phd-num">03</span><div><div class="phd-name">Ms. Chaya Gosavi</div><div class="phd-topic">Digital Video Watermarking Techniques for Enhancing Security of Multimedia Formation and Delivery</div><div class="phd-year">2017</div></div></div>
+        <div class="phd-it"><span class="phd-num">04</span><div><div class="phd-name">Ms. Uma Salunkhe</div><div class="phd-topic">Classification Algorithms to Enhance Performance in Classifying Static Imbalanced Datasets</div><div class="phd-year">2018</div></div></div>
+        <div class="phd-it"><span class="phd-num">05</span><div><div class="phd-name">Ms. Geeta Navale</div><div class="phd-topic">Privacy Enhancement Algorithms for Association Rules by Adaptive Reversible Information Hiding</div><div class="phd-year">2019</div></div></div>
+        <div class="phd-it"><span class="phd-num">06</span><div><div class="phd-name">Ms. Latika Desai</div><div class="phd-topic">Security Enhancement of Digital Content using Adaptive Reconfigurable Data Hiding in FPGA</div><div class="phd-year">2019</div></div></div>
+        <div class="phd-it"><span class="phd-num">07</span><div><div class="phd-name">Mr. Balaso Salokhe</div><div class="phd-topic">Performance Evaluation and Improvement of Microstrip Patch Antenna for Wireless Communication</div><div class="phd-year">2014</div></div></div>
+        <div class="phd-it"><span class="phd-num">08</span><div><div class="phd-name">Mr. Govind R. Suryawanshi</div><div class="phd-topic">Universal Steganalysis Using IQM and Multiclass Discriminator for Digital Images</div><div class="phd-year">2023</div></div></div>
+      </div>
+      <!-- ONGOING -->
+      <div class="phd-card reveal">
+        <div class="phd-card-hd ongoing"><i class="fas fa-hourglass-half"></i><h3>Ongoing — 5 Scholars</h3></div>
+        <div class="phd-it"><span class="phd-num">01</span><div><div class="phd-name">Prajakta Ugale</div><div class="phd-topic">Steganographic Embedding of Multimedia Feature Vectors for Efficient Content Retrieval</div><div class="phd-year">Reg. 2019–2021</div></div></div>
+        <div class="phd-it"><span class="phd-num">02</span><div><div class="phd-name">Sayali Mankar</div><div class="phd-topic">Security Enhancement of Digital Content and Adaptive Privacy Preserving Data Mining Concerns</div><div class="phd-year">Reg. 2019–2021</div></div></div>
+        <div class="phd-it"><span class="phd-num">03</span><div><div class="phd-name">Mr. Rajendra Bhosale</div><div class="phd-topic">Novel Chest X-Ray 4-CH-CNN Covid-19 Diagnosis</div><div class="phd-year">Reg. 2020–2021</div></div></div>
+        <div class="phd-it"><span class="phd-num">04</span><div><div class="phd-name">Mr. Dipak P. Pawar</div><div class="phd-topic">Algorithms for Effective Retrieval of Ontological Knowledge from Unstructured Data</div><div class="phd-year">Reg. 2019–2021</div></div></div>
+        <div class="phd-it"><span class="phd-num">05</span><div><div class="phd-name">Mrs. Shilpa Jagtap</div><div class="phd-topic">Implementation of Speaker Emotion Recognition System by Using Different Speaker Specific Features</div><div class="phd-year">Reg. 2020–2021</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ §05 TEACHING ═══════════ -->
+<section id="teaching">
+  <div class="sec">
+    <div class="sec-hd reveal"><span class="sec-num">05</span><h2 class="sec-title">Teaching &amp; Mentoring</h2><div class="sec-line"></div></div>
+    <div class="teach-grid">
+      <div class="reveal-l">
+        <h3 style="font-family:var(--serif);font-size:1.1rem;color:var(--navy);margin-bottom:1rem;font-weight:600;display:flex;align-items:center;gap:.6rem;"><i class="fas fa-chalkboard" style="color:var(--gold);"></i> Core Courses Taught</h3>
+        <table class="ctable">
+          <thead><tr><th>#</th><th>Course</th><th>Level</th></tr></thead>
+          <tbody>
+            <tr><td>01</td><td>Computer Networks</td><td>UG / PG</td></tr>
+            <tr><td>02</td><td>Information Security</td><td>UG / PG</td></tr>
+            <tr><td>03</td><td>Image Processing</td><td>PG</td></tr>
+            <tr><td>04</td><td>Data Hiding &amp; Steganography</td><td>PG</td></tr>
+            <tr><td>05</td><td>Data Analytics</td><td>UG / PG</td></tr>
+            <tr><td>06</td><td>Big Data Technologies</td><td>PG</td></tr>
+            <tr><td>07</td><td>Database Management Systems</td><td>UG</td></tr>
+            <tr><td>08</td><td>Digital Systems Design</td><td>UG</td></tr>
+            <tr><td>09</td><td>Microprocessor System Design</td><td>UG</td></tr>
+            <tr><td>10</td><td>Embedded Systems</td><td>UG / PG</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mentor-panel reveal">
+        <h3 style="font-family:var(--serif);font-size:1.1rem;color:var(--navy);margin-bottom:1rem;font-weight:600;display:flex;align-items:center;gap:.6rem;"><i class="fas fa-user-tie" style="color:var(--gold);"></i> Mentoring Highlights</h3>
+        <div class="mentor-card">
+          <div class="mc-num">8<span class="s"></span></div>
+          <div><div class="mc-desc">Ph.D. Scholars Completed</div><div class="mc-sub">Successfully guided to doctoral award at SPPU</div></div>
+        </div>
+        <div class="mentor-card">
+          <div class="mc-num">5<span class="s"></span></div>
+          <div><div class="mc-desc">Ph.D. Scholars Ongoing</div><div class="mc-sub">Currently registered and under active guidance</div></div>
+        </div>
+        <div class="mentor-card">
+          <div class="mc-num">28<span class="s">+</span></div>
+          <div><div class="mc-desc">PG Dissertations</div><div class="mc-sub">M.E. / M.Tech postgraduate research supervised</div></div>
+        </div>
+        <div class="mentor-card">
+          <div class="mc-num"><i class="fas fa-users" style="font-size:1.7rem;color:var(--gold);"></i></div>
+          <div><div class="mc-desc">UG Projects &amp; Internships</div><div class="mc-sub">Mentoring students for industry internships and capstone projects</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ §06 BOOKS ═══════════ -->
+<section id="books">
+  <div class="sec">
+    <div class="sec-hd reveal"><span class="sec-num">06</span><h2 class="sec-title">Books Authored</h2><div class="sec-line"></div></div>
+    <div class="books-grid reveal">
+      <div class="bk-card">
+        <div class="bk-num">1</div>
+        <div><div class="bk-title">Introduction to System Design</div><div class="bk-pub">Technova Publications, Pune</div><div class="bk-year">2002</div></div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-num">2</div>
+        <div><div class="bk-title">Microprocessor System Design</div><div class="bk-pub">Technova Publications, Pune</div><div class="bk-year">2003</div></div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-num">3</div>
+        <div><div class="bk-title">Microprocessor III</div><div class="bk-pub">Technova Publications, Pune</div><div class="bk-year">2004</div></div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-num">4</div>
+        <div><div class="bk-title">Pentium II Processor</div><div class="bk-pub">Technova Publications, Pune</div><div class="bk-year">2001</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ §07 IPR / PATENTS ═══════════ -->
+<section id="ipr">
+  <div class="sec">
+    <div class="sec-hd reveal"><span class="sec-num">07</span><h2 class="sec-title">Patents, Copyrights &amp; IPR</h2><div class="sec-line"></div></div>
+    <div class="ipr-grid">
+      <div class="ipr-group reveal-l">
+        <h3><i class="fas fa-award"></i> Patent Granted</h3>
+        <div class="ipr-item">
+          <span class="ipr-tag granted">Granted · Patent No. 348962</span>
+          <div class="ipr-desc"><strong>System for Seed Testing</strong> — Seed quality testing based on parity, vigour and health testing using computer vision technology.</div>
+          <div class="ipr-app">Dated 09/10/2020 · Valid 20 years from 12 Nov 2014 · Patents Act, 1970</div>
+        </div>
+        <h3 style="margin-top:1.5rem;"><i class="fas fa-file-signature"></i> Patents Filed / Published</h3>
+        <div class="ipr-item">
+          <span class="ipr-tag patent">National Patent</span>
+          <div class="ipr-desc">System for piracy detection and method for embedding generated watermark in video &amp; audio stream for increasing security of embedded watermark.</div>
+          <div class="ipr-app">Application No: 331/MUM/2015</div>
+        </div>
+        <div class="ipr-item">
+          <span class="ipr-tag patent">National Patent</span>
+          <div class="ipr-desc">System for seed testing — seed quality testing based on parity, vigour and health testing using computer vision technology.</div>
+          <div class="ipr-app">Application No: 3562/MUM/2014A</div>
+        </div>
+        <div class="ipr-item">
+          <span class="ipr-tag patent">National Patent Published</span>
+          <div class="ipr-desc">Content Security Enhancement of Serial Data Communication using FPGA.</div>
+          <div class="ipr-app">Patent Office Journal No.08/2018, Dated 23/02/2018 · App No. 201821004003A</div>
+        </div>
+      </div>
+      <div class="ipr-group reveal">
+        <h3><i class="fas fa-copyright"></i> Copyrights Filed</h3>
+        <div class="ipr-item">
+          <span class="ipr-tag copyright">Copyright</span>
+          <div class="ipr-desc">Protection of Multimedia Document using Digital Video Watermarking Techniques.</div>
+        </div>
+        <div class="ipr-item">
+          <span class="ipr-tag copyright">Copyright</span>
+          <div class="ipr-desc">Seed Quality Testing based on Purity, Vigour and Health Testing using Computer Vision Technology.</div>
+        </div>
+        <div class="ipr-item">
+          <span class="ipr-tag copyright">Copyright</span>
+          <div class="ipr-desc">Novel Features of Seeds for discriminating the paddy seed varieties while classification of seed.</div>
+        </div>
+        <div class="ipr-item">
+          <span class="ipr-tag copyright">Copyright — 53849/CO/L-2014</span>
+          <div class="ipr-desc">Optimization of Robustness and Perceptibility in Multistage Image Watermarking.</div>
+        </div>
+        <div class="ipr-item">
+          <span class="ipr-tag copyright">Copyright — LD-20250166494 · 2025</span>
+          <div class="ipr-desc">Feature Based Classification of farmers for automatic communication of required agriculture products under Copyright Act, 1957.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ §08 VALUES ═══════════ -->
+<section id="values">
+  <div class="sec">
+    <div class="sec-hd reveal"><span class="sec-num">08</span><h2 class="sec-title">Professional Values</h2><div class="sec-line"></div></div>
+    <div class="val-grid reveal">
+      <div class="val-cell"><span class="val-i"><i class="fas fa-balance-scale"></i></span><div class="val-t">Academic Integrity</div><div class="val-d">Upholding transparency, ethics and honesty in every facet of teaching, research and institutional governance.</div></div>
+      <div class="val-cell"><span class="val-i"><i class="fas fa-user-graduate"></i></span><div class="val-t">Student-Centred</div><div class="val-d">Creating environments that foster curiosity, critical thinking and the lifelong pursuit of professional excellence.</div></div>
+      <div class="val-cell"><span class="val-i"><i class="fas fa-flask"></i></span><div class="val-t">Research Excellence</div><div class="val-d">Championing innovative research that advances technology and contributes meaningfully to society and industry.</div></div>
+      <div class="val-cell"><span class="val-i"><i class="fas fa-sync-alt"></i></span><div class="val-t">Continuous Improvement</div><div class="val-d">Promoting lifelong learning and relentless improvement at every level — individual, departmental, and institutional.</div></div>
+    </div>
+    <div class="obj-callout reveal">
+      <h3><i class="fas fa-bullseye" style="margin-right:.5rem;"></i> Key Institutional Achievements</h3>
+      <ul>
+        <li>NAAC "A" Grade Accreditation – DYPCOEI (2023)</li>
+        <li>NBA Accreditation – 4 programs at GH Raisoni (2021)</li>
+        <li>NBA Accreditation – 6 programs at DY Patil Pimpri</li>
+        <li>Engineering intake increased from 720 to 960 at DY Patil</li>
+        <li>Presented at International Conference, Budapest, Hungary (2006)</li>
+        <li>Presented at WORLDCOMP'08, Las Vegas, USA (2008)</li>
+        <li>BOS Member – Computer Engineering, University of Pune</li>
+        <li>BOS Member – Computer Engineering, Shivaji University</li>
+        <li>IGNOU Study Centre Co-ordinator (MCA/BCA) – VIT, Pune</li>
+        <li>TEQIP (World Bank Project) Networking Co-ordinator</li>
+        <li>Dean Students' Welfare – VIT Pune (Vitality &amp; Mélange festivals)</li>
+        <li>VC Nominee – Teacher Selection Committee, University of Pune</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ §09 EXPERIENCE ═══════════ -->
+<section id="experience">
+  <div class="sec">
+    <div class="sec-hd reveal"><span class="sec-num">09</span><h2 class="sec-title">Career Timeline (1987–2025)</h2><div class="sec-line"></div></div>
+    <div class="exp-grid">
+      <div>
+        <h3 style="font-family:var(--serif);font-size:1.1rem;color:var(--navy);margin-bottom:1.6rem;font-weight:600;display:flex;align-items:center;gap:.6rem;"><i class="fas fa-briefcase" style="color:var(--gold);"></i> Positions Held</h3>
+        <div class="timeline">
+          <div class="tl-e">
+            <div class="tl-dw"><div class="tl-d"></div></div>
+            <div class="tl-c">
+              <div class="tl-per">June 2021 — Present</div>
+              <div class="tl-role">Principal</div>
+              <div class="tl-inst">Dr. D. Y. Patil College of Engineering &amp; Innovation, Varale, Talegaon, Pune</div>
+              <div class="tl-detail">NAAC A-Grade Accreditation (2023) · NBA for Computer Engineering (2025–2028)</div>
+              <span class="tl-now">Current Role</span>
+            </div>
+          </div>
+          <div class="tl-e">
+            <div class="tl-dw"><div class="tl-d"></div></div>
+            <div class="tl-c">
+              <div class="tl-per">November 2019 — April 2021</div>
+              <div class="tl-role">Director</div>
+              <div class="tl-inst">G. H. Raisoni College of Engineering &amp; Management (Autonomous), Wagholi, Pune</div>
+              <div class="tl-detail">NBA Accreditation for 4 Engineering programs (2021) · Affiliated to SPPU</div>
+            </div>
+          </div>
+          <div class="tl-e">
+            <div class="tl-dw"><div class="tl-d"></div></div>
+            <div class="tl-c">
+              <div class="tl-per">September 2017 — October 2019</div>
+              <div class="tl-role">Principal</div>
+              <div class="tl-inst">Dr. D. Y. Patil Institute of Technology, Pimpri, Pune</div>
+              <div class="tl-detail">NBA accreditation for 6 programs · Engineering intake 720 → 960</div>
+            </div>
+          </div>
+          <div class="tl-e">
+            <div class="tl-dw"><div class="tl-d"></div></div>
+            <div class="tl-c">
+              <div class="tl-per">October 2011 — September 2017</div>
+              <div class="tl-role">Principal</div>
+              <div class="tl-inst">Sinhgad Institute of Technology &amp; Science, Narhe, Pune</div>
+              <div class="tl-detail">Also: Director, Sinhgad Narhe Technical Campus · Full campus, hostel &amp; mess management</div>
+            </div>
+          </div>
+          <div class="tl-e">
+            <div class="tl-dw"><div class="tl-d"></div></div>
+            <div class="tl-c">
+              <div class="tl-per">March 2011 — October 2011</div>
+              <div class="tl-role">Principal</div>
+              <div class="tl-inst">Imperial College of Engineering &amp; Research, Wagholi, Pune</div>
+            </div>
+          </div>
+          <div class="tl-e">
+            <div class="tl-dw"><div class="tl-d"></div></div>
+            <div class="tl-c">
+              <div class="tl-per">July 1996 — March 2011</div>
+              <div class="tl-role">Professor · Head of Department · Dean (Students' Welfare)</div>
+              <div class="tl-inst">Vishwakarma Institute of Technology, Pune</div>
+              <div class="tl-detail">HOD Computer Engineering · NBA accreditation drive · IGNOU Study Centre Co-ordinator · TEQIP World Bank Project Co-ordinator · National festivals Vitality 2009 &amp; Mélange 2010</div>
+            </div>
+          </div>
+          <div class="tl-e">
+            <div class="tl-dw"><div class="tl-d"></div></div>
+            <div class="tl-c">
+              <div class="tl-per">August 1987 — July 1996</div>
+              <div class="tl-role">Lecturer · Assistant Professor</div>
+              <div class="tl-inst">Tatyasaheb Kore Institute of Engineering &amp; Technology (TKIET), Warananagar, Dist. Kolhapur</div>
+              <div class="tl-detail">Department of Electronics Engineering · First Year Engineering Admission In-charge (1987)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-sb">
+        <div class="mem-card reveal">
+          <div class="mem-hd"><i class="fas fa-id-badge"></i><h3>Professional Membership</h3></div>
+          <div class="mem-it"><span class="mem-ab">ISTE</span>Indian Society for Technical Education — Life Member</div>
+        </div>
+        <div class="honours-card reveal">
+          <h3><i class="fas fa-award"></i> Achievements &amp; Recognition</h3>
+          <div class="hr-row"><i class="fas fa-medal"></i>38 years of continuous teaching, research &amp; leadership (1987–2025)</div>
+          <div class="hr-row"><i class="fas fa-medal"></i>83 publications in journals &amp; conferences internationally</div>
+          <div class="hr-row"><i class="fas fa-medal"></i>870+ Google Scholar citations · h-index 16 · i10-index 23</div>
+          <div class="hr-row"><i class="fas fa-medal"></i>8 PhD scholars guided to completion at SPPU</div>
+          <div class="hr-row"><i class="fas fa-medal"></i>4 books published — Technova Publications, Pune</div>
+          <div class="hr-row"><i class="fas fa-medal"></i>3 patents filed, 1 patent granted (348962)</div>
+          <div class="hr-row"><i class="fas fa-medal"></i>5 copyrights registered under Copyright Act</div>
+          <div class="hr-row"><i class="fas fa-medal"></i>NAAC A Grade at DYPCOEI, 2023</div>
+          <div class="hr-row"><i class="fas fa-medal"></i>NBA — 6 programs (Pimpri) &amp; 4 programs (GH Raisoni)</div>
+          <div class="hr-row"><i class="fas fa-medal"></i>International paper — Budapest, Hungary (2006)</div>
+          <div class="hr-row"><i class="fas fa-medal"></i>International paper — Las Vegas, USA (2008)</div>
+          <div class="hr-row"><i class="fas fa-medal"></i>BOS Member — Computer Engineering, SPPU &amp; Shivaji University</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ §10 CERTIFICATIONS ═══════════ -->
+<section id="certifications">
+  <div class="sec">
+    <div class="sec-hd reveal"><span class="sec-num">10</span><h2 class="sec-title">Credentials &amp; Accreditations</h2><div class="sec-line"></div></div>
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-top"><i class="fas fa-university"></i><h3>Institutional Accreditations</h3></div>
+        <div class="cert-body">
+          <div class="cert-item"><strong>NAAC "A" Grade</strong> — DYPCOEI, Varale, Talegaon (2023)</div>
+          <div class="cert-item"><strong>NBA Accreditation</strong> — Computer Engineering, DYPCOEI (2025–2028)</div>
+          <div class="cert-item"><strong>NBA — 6 programs</strong> — Dr. D. Y. Patil Institute of Technology, Pimpri</div>
+          <div class="cert-item"><strong>NBA — 4 programs</strong> — G. H. Raisoni College of Engineering &amp; Management (2021)</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-top"><i class="fas fa-certificate"></i><h3>Academic Qualifications</h3></div>
+        <div class="cert-body">
+          <div class="cert-item"><strong>Ph.D.</strong> — Bharati Vidyapeeth University, Pune (Sept. 2010) — Information Security</div>
+          <div class="cert-item"><strong>M.E. Electronics (Computer Applications)</strong> — Walchand College of Engineering, Sangli (1992) — First Class</div>
+          <div class="cert-item"><strong>B.E. Electronics Engineering</strong> — TKIET, Warananagar (1987) — Distinction, 71.48%</div>
+          <div class="cert-item"><strong>Life Member (LM-ISTE)</strong> — Indian Society for Technical Education</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-top"><i class="fas fa-star"></i><h3>Special Contributions</h3></div>
+        <div class="cert-body">
+          <div class="cert-item">OBE Methodology Implementation — Institutional &amp; Departmental level</div>
+          <div class="cert-item"><strong>BOS Member</strong> — Computer Engineering Curriculum, University of Pune &amp; Shivaji University</div>
+          <div class="cert-item"><strong>IGNOU Study Centre Co-ordinator</strong> (1617P) — MCA &amp; BCA — VIT, Pune (3+ years)</div>
+          <div class="cert-item"><strong>TEQIP Co-ordinator</strong> — World Bank Technical Education Quality Improvement Program, VIT Pune</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ §11 CONTACT ═══════════ -->
+<section id="contact">
+  <div class="sec">
+    <div class="contact-grid">
+      <div class="reveal-l">
+        <h2 class="ct-h">Get in Touch &amp;<br>Collaborate</h2>
+        <p class="ct-sub">Open to research collaborations, academic partnerships, PhD guidance inquiries, speaking engagements and institutional consultations.</p>
+        <div class="ci"><div class="ci-ico"><i class="fas fa-envelope"></i></div><div><div class="ci-lbl">Personal Email</div><div class="ci-val">snmali@rediffmail.com</div></div></div>
+        <div class="ci"><div class="ci-ico"><i class="fas fa-university"></i></div><div><div class="ci-lbl">Institution</div><div class="ci-val">Dr. D. Y. Patil College of Engineering &amp; Innovation<br>Varale, Talegaon Dabhade — 410507, Pune, Maharashtra</div></div></div>
+        <div class="ci"><div class="ci-ico"><i class="fas fa-clock"></i></div><div><div class="ci-lbl">Office Hours</div><div class="ci-val">Monday – Saturday &nbsp;·&nbsp; 9:00 AM – 5:00 PM IST</div></div></div>
+        <div class="ci"><div class="ci-ico"><i class="fas fa-graduation-cap"></i></div><div><div class="ci-lbl">LinkedIn</div><div class="ci-val"><a href="https://www.linkedin.com/in/dr-suresh-mali-2563a026" target="_blank" style="color:var(--gold-lt);">linkedin.com/in/dr-suresh-mali-2563a026</a></div></div></div>
+        <div class="soc-row">
+          <a href="https://www.linkedin.com/in/dr-suresh-mali-2563a026" target="_blank" class="sb" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="sb" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+          <a href="mailto:snmali@rediffmail.com" class="sb" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="cf reveal">
+        <h3>Send a Message</h3>
+        <div class="fg-row">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="Your first name"></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Your last name"></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>Institution / Organisation</label><input type="text" placeholder="Your institution or company"></div>
+        <div class="fg">
+          <label>Inquiry Type</label>
+          <select>
+            <option value="">Select type...</option>
+            <option>Research Collaboration</option>
+            <option>PhD Guidance Inquiry</option>
+            <option>Academic Partnership</option>
+            <option>Speaking / Conference</option>
+            <option>Publication Review</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message</label><textarea placeholder="Describe your inquiry or collaboration proposal..."></textarea></div>
+        <button class="bsub" id="sbtn"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-blk">
+  <div class="map-pin"><i class="fas fa-map-marker-alt"></i> DYPCOEI, Varale, Talegaon Dabhade, Pune — 410507</div>
+  <iframe src="https://www.google.com/maps?q=Dr.+D.+Y.+Patil+College+of+Engineering+and+Innovation,+Varale,+Talegaon+Dabhade,+Pune,+Maharashtra+410507,+India&output=embed" allowfullscreen loading="lazy" title="Location"></iframe>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-l"><strong>Prof. (Dr.) Suresh N. Mali</strong> · Principal, DYPCOEI, Varale, Talegaon, Pune</div>
+  <div class="ft-m"><i class="fas fa-copyright" style="color:rgba(201,144,42,.38);margin-right:.3rem;"></i>2025 · CV Updated: 10 September 2025</div>
+  <div class="ft-r">Design — DYPCOEI Incubation Center</div>
+</footer>
+
+<script>
+/* NAV */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+  const ss = document.querySelectorAll('section[id]');
+  const ls = document.querySelectorAll('.nav-links a');
+  let cur = '';
+  ss.forEach(s => { if (window.scrollY >= s.offsetTop - 90) cur = s.id; });
+  ls.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${cur}`));
+});
+
+/* INTERSECTION OBSERVER */
+const ro = new IntersectionObserver(en => {
+  en.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal,.reveal-l,.tl-e').forEach(el => ro.observe(el));
+
+/* COUNTER */
+function count(el, target) {
+  let c = 0;
+  const step = Math.max(1, Math.round(target / 55));
+  const t = setInterval(() => {
+    c = Math.min(c + step, target);
+    el.textContent = c + (target > 9 ? '+' : '');
+    if (c >= target) clearInterval(t);
+  }, 25);
+}
+
+/* Hero counters */
+window.addEventListener('load', () => {
+  document.querySelectorAll('.hst-n[data-t]').forEach(el => count(el, parseInt(el.dataset.t)));
+});
+
+/* Metrics counters */
+const mo = new IntersectionObserver(en => {
+  en.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('.mc-n[data-t]').forEach(el => count(el, parseInt(el.dataset.t)));
+    mo.unobserve(e.target);
+  });
+}, { threshold: 0.3 });
+const mb = document.querySelector('.mband');
+if (mb) mo.observe(mb);
+
+/* Form */
+document.getElementById('sbtn').addEventListener('click', e => {
+  e.preventDefault();
+  const b = document.getElementById('sbtn');
+  b.innerHTML = '<i class="fas fa-check"></i> Message Sent Successfully';
+  b.style.background = '#2d6a4f';
+  setTimeout(() => { b.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message'; b.style.background = ''; }, 3200);
+});
+</script>
+</body>
+</html>

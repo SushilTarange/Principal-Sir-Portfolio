@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Suresh N. Mali · Principal & Researcher</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --ink: #0e0c0a;
+  --paper: #f7f4ef;
+  --cream: #ede8df;
+  --gold: #b8860b;
+  --gold-light: #d4a82a;
+  --navy: #0f2044;
+  --navy-mid: #1a3060;
+  --mist: #e8e3d8;
+  --text: #2c2820;
+  --sub: #6b6155;
+  --rule: rgba(184,134,11,0.25);
+  --card-bg: #ffffff;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ─── NAVIGATION ─── */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  background: rgba(247,244,239,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+  transition: box-shadow 0.3s;
+}
+#nav.scrolled { box-shadow: 0 2px 30px rgba(14,12,10,0.08); }
+
+.nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nav-logo span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  margin-bottom: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.15rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sub);
+  padding: 0.35rem 0.8rem;
+  border-radius: 3px;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--navy);
+  background: var(--cream);
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 0;
+  max-width: 100%;
+  padding-top: 64px;
+  position: relative;
+}
+
+.hero-left {
+  background: var(--navy);
+  padding: 6rem 4rem 5rem 6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left::before {
+  content: '';
+  position: absolute;
+  top: -80px; left: -80px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(184,134,11,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-left::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(212,168,42,0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: #f0ece4;
+  margin-bottom: 0.5rem;
+}
+.hero-name strong {
+  font-weight: 600;
+  display: block;
+  color: #ffffff;
+}
+
+.hero-title {
+  font-size: 0.9rem;
+  color: rgba(240,236,228,0.65);
+  margin-top: 1rem;
+  margin-bottom: 2.5rem;
+  padding-left: 1px;
+  line-height: 1.5;
+  max-width: 480px;
+}
+
+.hero-divider {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 2rem;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 0;
+  width: fit-content;
+  margin-bottom: 3rem;
+}
+
+.hero-stat {
+  padding: 1.2rem 1.8rem;
+  border-right: 1px solid rgba(184,134,11,0.25);
+  position: relative;
+}
+.hero-stat:first-child { padding-left: 0; }
+.hero-stat:last-child { border-right: none; }
+
+.hero-stat-num {
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  line-height: 1;
+  display: block;
+}
+.hero-stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: rgba(240,236,228,0.5);
+  text-transform: uppercase;
+  margin-top: 0.3rem;
+  display: block;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s;
+  text-transform: uppercase;
+}
+.btn-gold {
+  background: var(--gold);
+  color: #fff;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(184,134,11,0.35); }
+.btn-outline {
+  background: transparent;
+  color: rgba(240,236,228,0.8);
+  border: 1px solid rgba(184,134,11,0.4);
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(184,134,11,0.08); }
+
+.hero-right {
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 3rem;
+  position: relative;
+  border-left: 1px solid var(--rule);
+}
+
+.hero-photo-wrap {
+  position: relative;
+  
+  margin-bottom: 2rem;
+}
+
+.hero-photo-wrap::before {
+  content: '';
+  position: absolute;
+  top: 16px; left: 16px;
+  right: -16px; bottom: -16px;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  z-index: 0;
+}
+
+.hero-photo {
+  width: 280px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 4px;
+  position: relative;
+  z-index: 1;
+  display: block;
+  
+  filter: grayscale(15%);
+}
+
+.hero-photo-placeholder {
+  width: 280px;
+  height: 320px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.hero-photo-placeholder i { font-size: 5rem; color: rgba(184,134,11,0.4); }
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.badge {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 2px;
+  background: var(--navy);
+  color: var(--gold-light);
+  letter-spacing: 0.06em;
+}
+
+/* ─── SECTION COMMON ─── */
+.section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.section-num {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 400;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.section-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+  margin-left: 1rem;
+}
+
+/* ─── ABOUT ─── */
+#about { border-bottom: 1px solid var(--rule); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 1.05rem;
+  color: var(--text);
+  margin-bottom: 1.2rem;
+  line-height: 1.8;
+}
+.about-text p strong { color: var(--navy); font-weight: 600; }
+
+.about-pull {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--navy-mid);
+  line-height: 1.55;
+  padding: 2rem 2rem 2rem 2.5rem;
+  border-left: 3px solid var(--gold);
+  margin-top: 2rem;
+  background: var(--cream);
+  border-radius: 0 4px 4px 0;
+}
+
+.research-domains h3 {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.domain-list {
+  list-style: none;
+}
+.domain-list li {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--mist);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: padding-left 0.2s;
+}
+.domain-list li:hover { padding-left: 0.5rem; }
+.domain-list li::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ─── METRICS BAND ─── */
+.metrics-band {
+  background: var(--navy);
+  padding: 4rem 2rem;
+}
+.metrics-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+}
+.metric {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid rgba(184,134,11,0.2);
+  position: relative;
+}
+.metric:last-child { border-right: none; }
+.metric-num {
+  font-family: var(--serif);
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  display: block;
+  line-height: 1;
+}
+.metric-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(240,236,228,0.5);
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* ─── RESEARCH ─── */
+#research { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+
+.research-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+}
+
+.pub-list { list-style: none; }
+.pub-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--mist);
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+.pub-item:last-child { border-bottom: none; }
+.pub-num {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--gold);
+  padding-top: 3px;
+}
+.pub-title {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+.pub-meta {
+  font-size: 0.78rem;
+  color: var(--sub);
+  font-style: italic;
+}
+
+.bib-card {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 2rem;
+}
+.bib-card h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+.bib-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.65rem 0;
+  border-bottom: 1px dashed var(--mist);
+  font-size: 0.88rem;
+}
+.bib-row:last-child { border-bottom: none; }
+.bib-key { color: var(--sub); }
+.bib-val {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--navy);
+  font-weight: 400;
+}
+
+/* ─── TEACHING ─── */
+#teaching { border-bottom: 1px solid var(--rule); }
+
+.teaching-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.course-item {
+  padding: 0.85rem 1.1rem;
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--mist);
+  border-right: 1px solid var(--mist);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s;
+}
+.course-item:hover { background: var(--cream); }
+.course-item::before {
+  content: '';
+  width: 4px; height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.course-item:nth-child(even) { border-right: none; }
+
+.mentoring-card {
+  background: var(--navy);
+  border-radius: 6px;
+  padding: 2.5rem;
+  color: rgba(240,236,228,0.85);
+}
+.mentoring-card h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+.mentor-stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(184,134,11,0.2);
+}
+.mentor-stat:last-child { border-bottom: none; }
+.mentor-num {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  min-width: 60px;
+  line-height: 1;
+}
+.mentor-desc { font-size: 0.88rem; color: rgba(240,236,228,0.65); }
+
+/* ─── VALUES ─── */
+#values { border-bottom: 1px solid var(--rule); background: var(--cream); }
+#values .section { padding: 5rem 2rem; }
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.value-cell {
+  background: var(--card-bg);
+  padding: 2rem 1.5rem;
+  position: relative;
+  transition: background 0.25s;
+}
+.value-cell:hover { background: var(--navy); }
+.value-icon {
+  font-size: 1.4rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: block;
+}
+.value-cell:hover .value-icon { color: var(--gold-light); }
+.value-title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+.value-cell:hover .value-title { color: #fff; }
+.value-text { font-size: 0.82rem; color: var(--sub); line-height: 1.6; }
+.value-cell:hover .value-text { color: rgba(240,236,228,0.6); }
+
+/* ─── EXPERIENCE ─── */
+#experience { border-bottom: 1px solid var(--rule); }
+
+.exp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 6px; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+.tl-item {
+  position: relative;
+  padding-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.5s forwards;
+}
+.tl-item:nth-child(1) { animation-delay: 0.1s; }
+.tl-item:nth-child(2) { animation-delay: 0.2s; }
+.tl-item:nth-child(3) { animation-delay: 0.3s; }
+.tl-item:nth-child(4) { animation-delay: 0.4s; }
+.tl-item:nth-child(5) { animation-delay: 0.5s; }
+.tl-item:nth-child(6) { animation-delay: 0.6s; }
+.tl-item:nth-child(7) { animation-delay: 0.7s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tl-dot {
+  position: absolute;
+  left: -2.4rem;
+  top: 4px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--gold);
+  transition: background 0.2s;
+}
+.tl-item:hover .tl-dot { background: var(--gold); }
+
+.tl-period {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+.tl-role {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+}
+.tl-org { font-size: 0.85rem; color: var(--sub); }
+
+.memberships-card {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0;
+  overflow: hidden;
+}
+.memberships-card h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--navy-mid);
+  padding: 1.25rem 1.75rem;
+}
+.membership-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.75rem;
+  border-bottom: 1px solid var(--mist);
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: background 0.2s;
+}
+.membership-item:hover { background: var(--mist); }
+.membership-item:last-child { border-bottom: none; }
+.mem-abbr {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  background: var(--navy);
+  color: var(--gold-light);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  min-width: 48px;
+  text-align: center;
+}
+
+.honours-list { margin-top: 2.5rem; list-style: none; }
+.honour-item {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--mist);
+  align-items: start;
+  font-size: 0.9rem;
+}
+.honour-item:last-child { border-bottom: none; }
+.honour-icon { color: var(--gold); padding-top: 2px; }
+
+/* ─── CERTIFICATIONS ─── */
+#certifications { border-bottom: 1px solid var(--rule); }
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.cert-card {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.cert-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(14,12,10,0.1); }
+.cert-card-top {
+  background: var(--navy);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.cert-card-top i { font-size: 1.3rem; color: var(--gold); }
+.cert-card-top h3 { font-family: var(--serif); font-size: 1.1rem; color: #fff; font-weight: 500; }
+.cert-card-body { padding: 1.5rem; background: var(--card-bg); }
+.cert-card-body ul { list-style: none; }
+.cert-card-body li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--mist);
+  font-size: 0.88rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: start;
+}
+.cert-card-body li:last-child { border-bottom: none; }
+.cert-card-body li::before { content: '—'; color: var(--gold); flex-shrink: 0; font-size: 0.75rem; margin-top: 2px; }
+
+/* ─── CONTACT ─── */
+#contact { background: var(--navy); }
+#contact .section { padding: 6rem 2rem; }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.contact-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  color: #f0ece4;
+  margin-bottom: 0.5rem;
+}
+.contact-sub { font-size: 0.9rem; color: rgba(240,236,228,0.5); margin-bottom: 2.5rem; }
+
+.contact-item {
+  display: flex;
+  align-items: start;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(184,134,11,0.15);
+}
+.contact-item:last-of-type { border-bottom: none; }
+.contact-item i {
+  color: var(--gold);
+  font-size: 1rem;
+  padding-top: 2px;
+  width: 20px;
+  flex-shrink: 0;
+}
+.contact-item-text { font-size: 0.9rem; color: rgba(240,236,228,0.75); line-height: 1.5; }
+.contact-item-text strong { color: #f0ece4; font-weight: 500; display: block; margin-bottom: 0.1rem; }
+
+.social-links {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.social-btn {
+  width: 42px; height: 42px;
+  border: 1px solid rgba(184,134,11,0.35);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(240,236,228,0.6);
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(184,134,11,0.08); }
+
+.contact-form {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(184,134,11,0.2);
+  border-radius: 6px;
+  padding: 2.5rem;
+}
+.contact-form h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: #f0ece4;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(240,236,228,0.45);
+  margin-bottom: 0.4rem;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(184,134,11,0.2);
+  border-radius: 3px;
+  padding: 0.75rem 1rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: #f0ece4;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-group input:focus,
+.form-group textarea:focus { border-color: var(--gold); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.btn-send {
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+}
+.btn-send:hover { background: var(--gold-light); }
+
+/* ─── MAP ─── */
+.map-wrap {
+  width: 100%;
+  height: 360px;
+  border-top: 3px solid var(--gold);
+}
+.map-wrap iframe { width: 100%; height: 100%; border: none; filter: grayscale(30%) contrast(1.1); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-brand {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  color: rgba(240,236,228,0.5);
+}
+.footer-brand strong { color: rgba(240,236,228,0.85); }
+.footer-credit {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: rgba(184,134,11,0.5);
+  letter-spacing: 0.05em;
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 5rem 2rem 4rem; }
+  .hero-right { padding: 3rem 2rem; }
+  .hero-stats { grid-template-columns: repeat(2, auto); }
+  .metrics-inner { grid-template-columns: repeat(3, 1fr); }
+  .metric:nth-child(3) { border-right: none; }
+  .about-grid, .research-grid, .teaching-grid, .exp-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .values-grid { grid-template-columns: repeat(3, 1fr); }
+  .cert-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero-name { font-size: 2.5rem; }
+  .metrics-inner { grid-template-columns: repeat(2, 1fr); }
+  .metric:nth-child(2) { border-right: none; }
+  .values-grid { grid-template-columns: 1fr 1fr; }
+  .course-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo"><span></span> Dr. Suresh N. Mali</div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#values">Values</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Academic Leadership &amp; Research Excellence</div>
+    <h1 class="hero-name">
+      <span>Dr. Suresh</span>
+      <strong>N. Mali</strong>
+    </h1>
+    <div class="hero-title">
+      Principal · Dr. D. Y. Patil College of Engineering &amp; Innovation<br>
+      Varale, Talegaon, Pune &nbsp;·&nbsp; Ph.D. in Information Security
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">35+</span>
+        <span class="hero-stat-label">Years in Education</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">78+</span>
+        <span class="hero-stat-label">Research Papers</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">7</span>
+        <span class="hero-stat-label">PhD Scholars</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">4</span>
+        <span class="hero-stat-label">Books Published</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#research" class="btn btn-gold"><i class="fas fa-flask"></i> Research</a>
+      <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Connect</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <img src="principal.png" alt="Dr. Suresh N. Mali" class="hero-photo">
+    </div>
+    <div class="hero-badges">
+      <span class="badge">IEEE · ACM · CSI · ISTE</span>
+      <span class="badge">NAAC A Grade</span>
+      <span class="badge">4 Patents</span>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS BAND -->
+<div class="metrics-band">
+  <div class="metrics-inner">
+    <div class="metric reveal">
+      <span class="metric-num" data-target="32">32</span>
+      <span class="metric-label">Years Teaching</span>
+    </div>
+    <div class="metric reveal">
+      <span class="metric-num" data-target="78">78</span>
+      <span class="metric-label">Research Papers</span>
+    </div>
+    <div class="metric reveal">
+      <span class="metric-num" data-target="7">7</span>
+      <span class="metric-label">PhD Scholars</span>
+    </div>
+    <div class="metric reveal">
+      <span class="metric-num" data-target="28">28</span>
+      <span class="metric-label">PG Dissertations</span>
+    </div>
+    <div class="metric reveal">
+      <span class="metric-num" data-target="4">4</span>
+      <span class="metric-label">Books Published</span>
+    </div>
+    <div class="metric reveal">
+      <span class="metric-num" data-target="4">4</span>
+      <span class="metric-label">Patents / IPR</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Biography &amp; Expertise</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I hold a <strong>Ph.D. in Information Security</strong> with deep specialisation in data hiding and secure communication systems. My academic foundation is built on an <strong>M.E. in Electronics (Computer Applications)</strong> and a <strong>B.E. in Electronics Engineering</strong> from Savitribai Phule Pune University.</p>
+      <p>With over <strong>35 years of experience</strong> across teaching, research, leadership and institutional development, I have served as Principal at multiple prestigious engineering institutions across Pune.</p>
+      <p>I currently lead <strong>Dr. D. Y. Patil College of Engineering &amp; Innovation</strong> as its Principal, driving excellence in academic quality, accreditation, and research culture.</p>
+      <blockquote class="about-pull">
+        "Throughout my career I have been actively involved in academic administration, research promotion, curriculum development and accreditation activities including NAAC and NBA."
+      </blockquote>
+    </div>
+    <div class="research-domains">
+      <h3><i class="fas fa-microscope" style="color:var(--gold); margin-right:0.5rem;"></i>Research Domains</h3>
+      <ul class="domain-list">
+        <li>Information Security &amp; Cryptography</li>
+        <li>Image Processing &amp; Steganography</li>
+        <li>Data Hiding Techniques</li>
+        <li>Big Data Analytics</li>
+        <li>Secure Communication Systems</li>
+        <li>Digital Media Protection</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" class="section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Publications &amp; Patents</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="research-grid reveal">
+    <div>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <span class="pub-num">01</span>
+          <div>
+            <div class="pub-title">Secure data hiding using image steganography techniques</div>
+            <div class="pub-meta">Published in reputed international journal</div>
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-num">02</span>
+          <div>
+            <div class="pub-title">Improved steganographic model for secure communication</div>
+            <div class="pub-meta">Scopus-indexed conference publication</div>
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-num">03</span>
+          <div>
+            <div class="pub-title">Data hiding approaches using image processing methods</div>
+            <div class="pub-meta">International research journal</div>
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-num">04</span>
+          <div>
+            <div class="pub-title">Information security techniques for digital media protection</div>
+            <div class="pub-meta">International conference publication</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="bib-card">
+      <h3><i class="fas fa-chart-line" style="color:var(--gold); margin-right:0.5rem;"></i>Bibliometrics</h3>
+      <div class="bib-row">
+        <span class="bib-key">Total publications</span>
+        <span class="bib-val">78+</span>
+      </div>
+      <div class="bib-row">
+        <span class="bib-key">Indexing</span>
+        <span class="bib-val">Scopus + International DBs</span>
+      </div>
+      <div class="bib-row">
+        <span class="bib-key">Books authored / edited</span>
+        <span class="bib-val">4</span>
+      </div>
+      <div class="bib-row">
+        <span class="bib-key">Patents filed</span>
+        <span class="bib-val">3 (1 granted)</span>
+      </div>
+      <div class="bib-row">
+        <span class="bib-key">IPR contributions</span>
+        <span class="bib-val">4</span>
+      </div>
+      <div class="bib-row">
+        <span class="bib-key">PhD scholars guided</span>
+        <span class="bib-val">7</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section id="teaching" class="section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Teaching &amp; Doctoral Guidance</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="teaching-grid reveal">
+    <div>
+      <h3 style="font-family:var(--serif); font-size:1.2rem; color:var(--navy); margin-bottom:1rem; font-weight:500;">
+        <i class="fas fa-chalkboard" style="color:var(--gold); margin-right:0.5rem;"></i>Core Courses Taught
+      </h3>
+      <div class="course-grid">
+        <div class="course-item">Computer Networks</div>
+        <div class="course-item">Information Security</div>
+        <div class="course-item">Image Processing</div>
+        <div class="course-item">Data Hiding &amp; Steganography</div>
+        <div class="course-item">Data Analytics</div>
+        <div class="course-item">Big Data Technologies</div>
+        <div class="course-item">Database Management Systems</div>
+        <div class="course-item">Digital Systems</div>
+      </div>
+    </div>
+    <div class="mentoring-card">
+      <h3><i class="fas fa-user-tie" style="color:var(--gold); margin-right:0.5rem;"></i>Mentoring Highlights</h3>
+      <div class="mentor-stat">
+        <span class="mentor-num">7</span>
+        <span class="mentor-desc">Ph.D. scholars guided to completion</span>
+      </div>
+      <div class="mentor-stat">
+        <span class="mentor-num">28+</span>
+        <span class="mentor-desc">Postgraduate dissertations supervised</span>
+      </div>
+      <div class="mentor-stat">
+        <span class="mentor-num">∞</span>
+        <span class="mentor-desc">UG engineering projects mentored</span>
+      </div>
+      <div class="mentor-stat">
+        <span class="mentor-num">★</span>
+        <span class="mentor-desc">Students encouraged in research, innovation &amp; competitions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="values">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Professional Values</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="values-grid reveal">
+      <div class="value-cell">
+        <span class="value-icon"><i class="fas fa-balance-scale"></i></span>
+        <div class="value-title">Academic Integrity</div>
+        <div class="value-text">Maintaining transparency, ethics and honesty in all teaching and research activities.</div>
+      </div>
+      <div class="value-cell">
+        <span class="value-icon"><i class="fas fa-user-graduate"></i></span>
+        <div class="value-title">Student-Centered Learning</div>
+        <div class="value-text">Creating environments that support creativity, curiosity and critical thinking.</div>
+      </div>
+      <div class="value-cell">
+        <span class="value-icon"><i class="fas fa-flask"></i></span>
+        <div class="value-title">Research Excellence</div>
+        <div class="value-text">Encouraging innovative research that contributes to technological advancement.</div>
+      </div>
+      <div class="value-cell">
+        <span class="value-icon"><i class="fas fa-users"></i></span>
+        <div class="value-title">Collaborative Leadership</div>
+        <div class="value-text">Building strong teams that work together for institutional success.</div>
+      </div>
+      <div class="value-cell">
+        <span class="value-icon"><i class="fas fa-sync-alt"></i></span>
+        <div class="value-title">Continuous Improvement</div>
+        <div class="value-text">Promoting lifelong learning and sustained academic growth at every level.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Administration &amp; Recognition</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="exp-grid">
+    <div>
+      <h3 style="font-family:var(--serif); font-size:1.2rem; color:var(--navy); margin-bottom:1.5rem; font-weight:500;">
+        Positions Held
+      </h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-period">Jun 2021 – Present</div>
+          <div class="tl-role">Principal</div>
+          <div class="tl-org">Dr. D. Y. Patil College of Engineering &amp; Innovation, Varale, Pune</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-period">Nov 2019 – Apr 2021</div>
+          <div class="tl-role">Director</div>
+          <div class="tl-org">G. H. Raisoni College of Engineering &amp; Management, Wagholi, Pune</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-period">Sep 2017 – Oct 2019</div>
+          <div class="tl-role">Principal</div>
+          <div class="tl-org">Dr. D. Y. Patil Institute of Technology, Pimpri, Pune</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-period">Oct 2011 – Sep 2017</div>
+          <div class="tl-role">Principal</div>
+          <div class="tl-org">Sinhgad Institute of Technology &amp; Science, Narhe, Pune</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-period">Mar 2011 – Oct 2011</div>
+          <div class="tl-role">Principal</div>
+          <div class="tl-org">Imperial College of Engineering &amp; Research, Wagholi, Pune</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-period">Jul 1996 – Mar 2011</div>
+          <div class="tl-role">Professor · HOD · Dean</div>
+          <div class="tl-org">Vishwakarma Institute of Technology, Pune</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-period">Aug 1987 – Jul 1996</div>
+          <div class="tl-role">Lecturer · Assistant Professor</div>
+          <div class="tl-org">TKIET, Warananagar</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="memberships-card reveal" style="margin-bottom:2rem;">
+        <h3>Professional Memberships</h3>
+        <div class="membership-item"><span class="mem-abbr">IEEE</span> Institute of Electrical and Electronics Engineers</div>
+        <div class="membership-item"><span class="mem-abbr">ACM</span> Association for Computing Machinery</div>
+        <div class="membership-item"><span class="mem-abbr">CSI</span> Computer Society of India</div>
+        <div class="membership-item"><span class="mem-abbr">ISTE</span> Indian Society for Technical Education (Life Member)</div>
+        <div class="membership-item"><span class="mem-abbr">INTL</span> National &amp; international academic conference participant</div>
+      </div>
+      <h3 style="font-family:var(--serif); font-size:1.2rem; color:var(--navy); margin-bottom:0.75rem; font-weight:500;">
+        Honours &amp; Awards
+      </h3>
+      <ul class="honours-list reveal">
+        <li class="honour-item">
+          <span class="honour-icon"><i class="fas fa-medal"></i></span>
+          <span>37+ years of teaching, research &amp; academic administration</span>
+        </li>
+        <li class="honour-item">
+          <span class="honour-icon"><i class="fas fa-medal"></i></span>
+          <span>78+ research publications in national &amp; international journals</span>
+        </li>
+        <li class="honour-item">
+          <span class="honour-icon"><i class="fas fa-medal"></i></span>
+          <span>Guided multiple PhD scholars and postgraduate researchers</span>
+        </li>
+        <li class="honour-item">
+          <span class="honour-icon"><i class="fas fa-medal"></i></span>
+          <span>4 academic books published</span>
+        </li>
+        <li class="honour-item">
+          <span class="honour-icon"><i class="fas fa-medal"></i></span>
+          <span>3 patents filed — 1 granted</span>
+        </li>
+        <li class="honour-item">
+          <span class="honour-icon"><i class="fas fa-medal"></i></span>
+          <span>Led NAAC &amp; NBA accreditation initiatives</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="section">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Certifications &amp; Development</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="cert-grid reveal">
+    <div class="cert-card">
+      <div class="cert-card-top">
+        <i class="fas fa-award"></i>
+        <h3>Institutional Accreditations</h3>
+      </div>
+      <div class="cert-card-body">
+        <ul>
+          <li><strong>NAAC Accreditation – A Grade</strong></li>
+          <li><strong>STEM Recognition:</strong> A1 Band – Top 50 Elite STEM Institutions in India (2025)</li>
+          <li><strong>OBE Titanium Band:</strong> Institution of Academic Excellence (2025)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-card-top">
+        <i class="fas fa-certificate"></i>
+        <h3>Academic Certifications</h3>
+      </div>
+      <div class="cert-card-body">
+        <ul>
+          <li>Implementation of Outcome Based Education (OBE) methodology</li>
+          <li>Active participation in national &amp; international research seminars</li>
+          <li>Quality enhancement workshops &amp; faculty development programs</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-card-top">
+        <i class="fas fa-user-graduate"></i>
+        <h3>Professional Development</h3>
+      </div>
+      <div class="cert-card-body">
+        <ul>
+          <li><strong>Ph.D. in Information Security</strong> — Research &amp; secure communication expertise</li>
+          <li><strong>Senior Leadership</strong> in Engineering Education (35+ years)</li>
+          <li><strong>NAAC &amp; NBA</strong> Accreditation leadership &amp; initiatives</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section">
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-title">Get in<br>Touch</h2>
+        <p class="contact-sub">Research collaboration, academic inquiry, or institutional partnership.</p>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div class="contact-item-text">
+            <strong>Official Email</strong>
+            @dypecoe.edu.in
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <div class="contact-item-text">
+            <strong>College</strong>
+            +91 20 2765 3xxx
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div class="contact-item-text">
+            <strong>Address</strong>
+            Dr. D. Y. Patil College of Engineering &amp; Innovation<br>
+            Varale, Talegaon Dabhade – 410507, India
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/dr-suresh-mali-2563a026" target="_blank" class="social-btn" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="#" class="social-btn" title="Google Scholar">
+            <i class="fas fa-graduation-cap"></i>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3>Send a Message</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Research collaboration, inquiry..."></textarea>
+        </div>
+        <button class="btn-send"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-wrap">
+  <iframe
+    src="https://www.google.com/maps?q=Dr.+D.+Y.+Patil+College+of+Engineering+and+Innovation,+Varale,+Talegaon+Dabhade,+Pune,+Maharashtra+410507,+India&output=embed"
+    allowfullscreen loading="lazy">
+  </iframe>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <strong>Dr. Suresh N. Mali</strong> · Principal, Dr. D. Y. Patil College of Engineering &amp; Innovation · Pune, India
+  </div>
+  <div class="footer-credit">© 2026 · Design by DYPCOEI Incubation Center</div>
+</footer>
+
+<script>
+// NAV SCROLL
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  links.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === `#${current}`);
+  });
+});
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(el => observer.observe(el));
+
+// COUNTER ANIMATION
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target.querySelector('.metric-num');
+    if (!el) return;
+    const target = parseInt(el.dataset.target || el.textContent);
+    let start = 0;
+    const step = Math.ceil(target / 40);
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      el.textContent = start + (target > 10 ? '+' : '');
+      if (start >= target) clearInterval(timer);
+    }, 30);
+    counterObs.unobserve(entry.target);
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.metric').forEach(m => counterObs.observe(m));
+</script>
+</body>
+</html>
